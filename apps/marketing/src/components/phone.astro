@@ -1,0 +1,21 @@
+---
+import { Image } from "astro:assets";
+
+type Props = {
+  alt: string;
+  class?: string;
+  src: ImageMetadata;
+};
+
+const { alt, class: className, src } = Astro.props;
+---
+
+<div class:list={["phone rounded-[38px] bg-ink p-[7px]", className]}>
+  <Image
+    {src}
+    {alt}
+    widths={[280, 420, 560]}
+    sizes="280px"
+    class="block h-auto w-full rounded-[31px]"
+  />
+</div>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs><linearGradient id="rv-web-maskable" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4759f0"/><stop offset="1" stop-color="#3443dc"/></linearGradient></defs>
+  <rect width="100" height="100" fill="url(#rv-web-maskable)"/>
+  <path d="M35.18 71.47V51.87A22.4 22.4 0 0 1 57.58 29.47H66.22V37.17H57.58A14.7 14.7 0 0 0 42.88 51.87V71.47Z" fill="#ffffff"/>
+  <path d="M47.78 71.47V51.87A9.8 9.8 0 0 1 57.58 42.07H66.22V49.77H57.58A2.1 2.1 0 0 0 55.48 51.87V71.47Z" fill="#ffffff"/>
+</svg>

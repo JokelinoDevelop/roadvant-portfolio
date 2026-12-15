@@ -1,0 +1,1157 @@
+@import "@fontsource-variable/geist/wght.css";
+@import "@fontsource-variable/geist-mono/wght.css";
+@import "tailwindcss";
+
+/*
+ * The marketing site keeps its own tokens on purpose. They started as a copy
+ * of the web app's light theme (apps/web/src/styles.css), but nothing is
+ * shared: a token change in the app must not restyle this site.
+ */
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+
+  --color-ink: #0e1530;
+  --color-ink-soft: #454c68;
+  --color-muted: #5a6180;
+  --color-faint: #7a819c;
+  --color-line: #e6e8f0;
+  --color-dash: #cfd3e1;
+  --color-surface: #f6f7fb;
+  --color-navy: #0b1128;
+  --color-accent: #3d4eea;
+  --color-accent-ink: #2a37b8;
+  --color-accent-soft: #e8eaff;
+  --color-success: #0f766e;
+  --color-success-ink: #0b5c56;
+  --color-success-soft: #e3f4f1;
+  --color-warning-ink: #8a5a0a;
+  --color-warning-soft: #fbf0d9;
+  --color-map-land: #111a40;
+  --color-map-road: #1b2554;
+  --color-map-label: #8f9bd8;
+  --color-map-muted: #aab2d8;
+  --color-map-on-time: #5eead4;
+
+  /* Stronger than the CSS keyword: entrances start fast and settle. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html.menu-locked {
+    overflow: hidden;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  body {
+    background: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [id] {
+    scroll-margin-top: 88px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 32px;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--color-muted);
+  }
+
+  .display {
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 9999px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 160ms ease;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-ink {
+    background: var(--color-ink);
+    color: #ffffff;
+  }
+
+  .btn-white {
+    background: #ffffff;
+    color: var(--color-ink);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-ink:hover {
+      background: #1d2757;
+    }
+
+    .btn-white:hover {
+      background: #eef0f8;
+    }
+
+    .link:hover {
+      color: var(--color-accent);
+    }
+
+    .nav-link:hover {
+      color: var(--color-ink);
+    }
+
+    .nav-link-solo:hover,
+    .menu-button:hover {
+      background: rgb(14 21 48 / 0.06);
+    }
+
+    .js .site-header:not(.cta-loud) .header-cta:hover {
+      background: rgb(14 21 48 / 0.06);
+    }
+
+    .site-header.cta-loud .header-cta:hover,
+    html:not(.js) .header-cta:hover {
+      background: #1d2757;
+    }
+
+    .footer-link:hover {
+      color: var(--color-ink);
+      background-size: 100% 1px;
+    }
+
+    .footer-badge:hover {
+      background: #d3ede8;
+    }
+
+    .footer-top:hover {
+      color: var(--color-ink);
+      background: rgb(14 21 48 / 0.06);
+    }
+
+    .footer-top:hover svg {
+      transform: translateY(-2px);
+    }
+
+    .btn-outline:hover,
+    .menu-link:hover {
+      background: var(--color-surface);
+    }
+
+    .link-light:hover {
+      opacity: 0.75;
+    }
+
+    .faq-q:hover {
+      color: var(--color-accent-ink);
+    }
+
+    .faq-q:hover .faq-icon {
+      background: var(--color-accent-soft);
+      color: var(--color-accent-ink);
+    }
+
+    .btn:hover svg {
+      transform: translateX(3px);
+    }
+
+    .step[aria-selected="false"]:hover {
+      opacity: 1;
+    }
+
+    .spot:hover .spot-visual {
+      transform: translateY(-6px);
+    }
+
+    .step:hover .step-icon {
+      transform: translateY(-3px);
+      color: var(--color-accent);
+    }
+  }
+
+  .link,
+  .link-light {
+    transition:
+      color 160ms ease,
+      opacity 160ms ease;
+  }
+
+  /*
+   * Header (header.astro). At the top of the page the bar is bare; once the
+   * page scrolls it draws in to a frosted pill. The outer height never changes.
+   */
+  .site-header {
+    pointer-events: none;
+  }
+
+  .header-bar,
+  .menu-sheet,
+  .menu-backdrop {
+    pointer-events: auto;
+  }
+
+  .header-bar {
+    max-width: 1176px;
+    margin-inline: auto;
+    border-radius: 9999px;
+    transition:
+      max-width 520ms var(--ease-out),
+      padding 520ms var(--ease-out),
+      background-color 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  .is-scrolled .header-bar,
+  .is-open .header-bar {
+    max-width: 900px;
+    padding-inline: 18px 7px;
+    background: rgb(255 255 255 / 0.82);
+    -webkit-backdrop-filter: saturate(1.6) blur(16px);
+    backdrop-filter: saturate(1.6) blur(16px);
+    box-shadow:
+      0 0 0 1px rgb(14 21 48 / 0.08),
+      0 1px 2px rgb(14 21 48 / 0.05),
+      0 14px 34px -18px rgb(14 21 48 / 0.35);
+  }
+
+  .nav-link {
+    position: relative;
+    display: flex;
+    height: 38px;
+    align-items: center;
+    padding-inline: 14px;
+    border-radius: 9999px;
+    transition: color 160ms ease;
+  }
+
+  .nav-link[aria-current="true"] {
+    color: var(--color-ink);
+  }
+
+  .nav-link-solo {
+    color: var(--color-ink-soft);
+    transition:
+      color 160ms ease,
+      background-color 160ms ease;
+  }
+
+  /* One pill for both jobs: it marks the section in view and follows the pointer. */
+  .nav-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 38px;
+    border-radius: 9999px;
+    background: rgb(14 21 48 / 0.06);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 380ms var(--ease-out),
+      width 380ms var(--ease-out),
+      opacity 200ms ease;
+  }
+
+  /* Quiet while the hero's own button is on screen, filled once it is not. */
+  .header-cta {
+    background: var(--color-ink);
+    color: #ffffff;
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 260ms ease,
+      color 260ms ease,
+      box-shadow 260ms ease;
+  }
+
+  .js .site-header:not(.cta-loud) .header-cta {
+    background: transparent;
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px rgb(14 21 48 / 0.16);
+  }
+
+  .btn-outline {
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px rgb(14 21 48 / 0.16);
+  }
+
+  .menu-button {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    transition: background-color 160ms ease;
+  }
+
+  .menu-icon {
+    position: relative;
+    width: 18px;
+    height: 12px;
+  }
+
+  .menu-icon span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1.6px;
+    border-radius: 9999px;
+    background: var(--color-ink);
+    transition: transform 320ms var(--ease-out);
+  }
+
+  .menu-icon span:first-child {
+    top: 2px;
+  }
+
+  .menu-icon span:last-child {
+    bottom: 2px;
+  }
+
+  .is-open .menu-icon span:first-child {
+    transform: translateY(3.2px) rotate(45deg);
+  }
+
+  .is-open .menu-icon span:last-child {
+    transform: translateY(-3.2px) rotate(-45deg);
+  }
+
+  .menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgb(11 17 40 / 0.28);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 260ms ease,
+      visibility 0s linear 260ms;
+  }
+
+  .is-open .menu-backdrop {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 260ms ease,
+      visibility 0s;
+  }
+
+  .menu-sheet {
+    position: absolute;
+    inset: 100% 0 auto 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.985);
+    transform-origin: top center;
+    transition:
+      opacity 200ms ease,
+      transform 320ms var(--ease-out),
+      visibility 0s linear 320ms;
+  }
+
+  .is-open .menu-sheet {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 200ms ease,
+      transform 320ms var(--ease-out),
+      visibility 0s;
+  }
+
+  .menu-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 10px 10px 12px;
+    border-radius: 26px;
+    background: #ffffff;
+    box-shadow:
+      0 0 0 1px rgb(14 21 48 / 0.08),
+      0 30px 60px -24px rgb(14 21 48 / 0.45);
+  }
+
+  .menu-link {
+    display: flex;
+    min-height: 54px;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 14px;
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    transition: background-color 160ms ease;
+  }
+
+  .menu-link svg {
+    color: var(--color-faint);
+  }
+
+  .menu-link:active {
+    background: var(--color-surface);
+  }
+
+  /* The links follow the sheet in, one after another. */
+  .menu-link,
+  .menu-actions {
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 300ms var(--ease-out),
+      transform 300ms var(--ease-out),
+      background-color 160ms ease;
+  }
+
+  .is-open .menu-link,
+  .is-open .menu-actions {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(60ms + var(--i, 0) * 35ms);
+  }
+
+  /* Footer (footer.astro). */
+  .footer-link {
+    display: inline-flex;
+    min-height: 34px;
+    align-items: center;
+    color: var(--color-ink-soft);
+    background: linear-gradient(currentColor, currentColor) no-repeat 0
+      calc(50% + 11px) / 0 1px;
+    transition:
+      color 160ms ease,
+      background-size 320ms var(--ease-out);
+  }
+
+  .footer-badge {
+    display: inline-flex;
+    height: 32px;
+    align-items: center;
+    gap: 8px;
+    padding-inline: 12px 14px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-success-ink);
+    background: var(--color-success-soft);
+    transition: background-color 160ms ease;
+  }
+
+  .footer-top {
+    display: inline-flex;
+    height: 36px;
+    align-items: center;
+    gap: 6px;
+    padding-inline: 14px 12px;
+    margin-right: -12px;
+    border-radius: 9999px;
+    transition:
+      color 160ms ease,
+      background-color 160ms ease;
+  }
+
+  .footer-top svg {
+    transition: transform 240ms var(--ease-out);
+  }
+
+  /* Only the top of the letters shows; the rest sinks below the page edge. */
+  .footer-mark {
+    height: clamp(48px, 12.6vw, 156px);
+    overflow: hidden;
+    opacity: 0.1;
+    -webkit-mask-image: linear-gradient(#000 10%, transparent 96%);
+    mask-image: linear-gradient(#000 10%, transparent 96%);
+    user-select: none;
+  }
+
+  .js [data-reveal] .footer-mark {
+    opacity: 0;
+    transform: translateY(40%);
+    transition:
+      opacity 1200ms var(--ease-out),
+      transform 1200ms var(--ease-out);
+  }
+
+  .js [data-reveal].is-in .footer-mark {
+    opacity: 0.1;
+    transform: none;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 60;
+    padding: 10px 16px;
+    border-radius: 9999px;
+    background: var(--color-ink);
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 500;
+    transform: translateY(-200%);
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* The product window in the hero. */
+  .window {
+    box-shadow:
+      0 0 0 1px rgb(14 21 48 / 0.1),
+      0 2px 4px rgb(14 21 48 / 0.08),
+      0 40px 80px -32px rgb(4 8 24 / 0.65);
+  }
+
+  .phone {
+    box-shadow:
+      0 0 0 1px rgb(14 21 48 / 0.2),
+      0 30px 60px -28px rgb(14 21 48 / 0.55);
+  }
+
+  /* FAQ: the answer's row grows from nothing, so the height animates. */
+  .faq-a {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+
+  .js .faq-a {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 420ms var(--ease-out),
+      visibility 0s linear 420ms;
+  }
+
+  .js .faq.is-open .faq-a {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows 420ms var(--ease-out),
+      visibility 0s;
+  }
+
+  .js .faq-a p {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      opacity 260ms ease,
+      transform 420ms var(--ease-out);
+  }
+
+  .js .faq.is-open .faq-a p {
+    opacity: 1;
+    transform: none;
+    transition-delay: 80ms;
+  }
+
+  .faq-q {
+    transition: color 160ms ease;
+  }
+
+  .faq-icon {
+    display: flex;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: var(--color-muted);
+    transition:
+      transform 420ms var(--ease-out),
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+
+  .faq-icon-bar {
+    transform-origin: center;
+    transition: transform 420ms var(--ease-out);
+  }
+
+  .faq.is-open .faq-icon {
+    transform: rotate(180deg);
+    background: var(--color-accent-soft);
+    color: var(--color-accent-ink);
+  }
+
+  .faq.is-open .faq-icon-bar {
+    transform: scaleY(0);
+  }
+
+  /* The step tour: a bar fills on the selected step, panels cross-fade. */
+  .tour-track {
+    position: absolute;
+    inset: -1px 0 auto 0;
+    height: 2px;
+    overflow: hidden;
+  }
+
+  .tour-bar {
+    display: block;
+    height: 100%;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms var(--ease-out);
+  }
+
+  .step[aria-selected="true"] .tour-bar {
+    transform: scaleX(1);
+  }
+
+  .is-playing .step[aria-selected="true"] .tour-bar {
+    transition: none;
+    animation: grow 6.5s linear both;
+  }
+
+  .is-playing.is-paused .tour-bar,
+  .is-playing.is-held .tour-bar {
+    animation-play-state: paused;
+  }
+
+  .step {
+    transition: opacity 240ms ease;
+  }
+
+  .step[aria-selected="false"] {
+    opacity: 0.62;
+  }
+
+  .step[aria-selected="true"] .step-icon {
+    color: var(--color-accent);
+  }
+
+  .tour-panel {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 420ms ease,
+      visibility 0s linear 420ms;
+  }
+
+  .tour-panel[data-active] {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 420ms ease,
+      visibility 0s;
+  }
+
+  .tour-panel img {
+    transform: scale(1.02);
+    transform-origin: top left;
+    transition: transform 900ms var(--ease-out);
+  }
+
+  .tour-panel[data-active] img {
+    transform: none;
+  }
+
+  .tour-phone {
+    transform: translateY(40px);
+    transition: transform 900ms var(--ease-out) 120ms;
+  }
+
+  .tour-panel[data-active] .tour-phone {
+    transform: none;
+  }
+
+  /* The hero window leans back and stands up as the page scrolls (hero.astro). */
+  .tilt-stage {
+    perspective: 1800px;
+  }
+
+  .tilt {
+    --tilt: 0;
+    transform-origin: 50% 100%;
+    transform: rotateX(calc(var(--tilt) * 9deg))
+      scale(calc(1 - var(--tilt) * 0.035));
+    will-change: transform;
+  }
+
+  .sky-glow {
+    translate: -50% 0;
+    animation: drift 16s ease-in-out infinite alternate;
+  }
+
+  /* A shooting star, once in a while. */
+  .shoot {
+    position: absolute;
+    top: 9%;
+    left: 62%;
+    width: 90px;
+    height: 1.5px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, rgb(255 255 255 / 0.9), transparent);
+    opacity: 0;
+    rotate: -18deg;
+    animation: shoot 11s ease-in 3s infinite;
+  }
+
+  .shoot-late {
+    top: 8%;
+    left: 24%;
+    animation-delay: 7s;
+  }
+
+  .drive {
+    animation: drive 46s linear infinite;
+  }
+
+  .btn svg {
+    transition: transform 240ms var(--ease-out);
+  }
+
+  .live-dot {
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+
+  .spot-visual,
+  .step-icon {
+    transition:
+      transform 420ms var(--ease-out),
+      color 200ms ease;
+  }
+
+  /* Dusk over the road: navy sky, a warm horizon, then the ground. */
+  .sky {
+    background: linear-gradient(
+      180deg,
+      #0b1128 0%,
+      #1a2360 26%,
+      #3d4eea 52%,
+      #a9a4f2 66%,
+      #f6c9a0 75%,
+      #fbe3c0 78%,
+      #0e1530 78.2%,
+      #0b1128 100%
+    );
+  }
+
+  .sky-closing {
+    background: linear-gradient(
+      180deg,
+      #0b1128 0%,
+      #1a2360 34%,
+      #3d4eea 62%,
+      #a9a4f2 76%,
+      #f6c9a0 85%,
+      #fbe3c0 88%,
+      #0e1530 88.2%,
+      #0b1128 100%
+    );
+  }
+
+  .glass {
+    background: rgb(255 255 255 / 0.94);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.7),
+      0 1px 2px rgb(14 21 48 / 0.08),
+      0 30px 60px -24px rgb(14 21 48 / 0.45);
+  }
+
+  .card-shadow {
+    box-shadow:
+      0 0 0 1px rgb(14 21 48 / 0.06),
+      0 24px 48px -24px rgb(14 21 48 / 0.3);
+  }
+
+  /* Feature cards: a soft light follows the pointer (see index.astro). */
+  .spot {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .spot-glow {
+    position: absolute;
+    left: -240px;
+    top: -240px;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      closest-side,
+      rgb(61 78 234 / 0.14),
+      transparent
+    );
+    transition: opacity 300ms ease;
+  }
+
+  .spot-glow-dark {
+    background: radial-gradient(
+      closest-side,
+      rgb(121 133 240 / 0.3),
+      transparent
+    );
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .spot:hover .spot-glow {
+      opacity: 1;
+    }
+  }
+}
+
+/* Motion. One entrance per group, short non-uniform staggers, ease-out. */
+@keyframes word-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(8px);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-70px);
+  }
+  to {
+    transform: translateX(70px);
+  }
+}
+
+@keyframes shoot {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  2% {
+    opacity: 1;
+  }
+  9%,
+  100% {
+    opacity: 0;
+    transform: translateX(-260px);
+  }
+}
+
+@keyframes drive {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100% + 34px));
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@layer components {
+  .word {
+    display: inline-block;
+    animation: word-in 700ms var(--ease-out) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .rise {
+    animation: rise-in 560ms var(--ease-out) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .card-in {
+    animation: card-in 820ms var(--ease-out) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .sky-in {
+    animation: fade-in 1000ms ease 120ms both;
+  }
+
+  /* Scroll reveals (see index.astro). Hidden only when scripting is on. */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 700ms var(--ease-out),
+      transform 700ms var(--ease-out);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Headings arrive out of a blur, like the hero's words. */
+  .js [data-reveal="blur"] {
+    filter: blur(8px);
+    transition:
+      opacity 800ms var(--ease-out),
+      transform 800ms var(--ease-out),
+      filter 800ms var(--ease-out);
+  }
+
+  .js [data-reveal="blur"].is-in {
+    filter: none;
+  }
+
+  /* The picture in a feature card settles a beat after its card. */
+  .js [data-reveal]:not(.is-in) .spot-visual {
+    transform: translateY(34px);
+  }
+
+  .js [data-reveal] .spot-visual {
+    transition-duration: 900ms;
+  }
+
+  /* Children that follow their revealed parent one by one. */
+  .js [data-reveal] .stagger {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 500ms var(--ease-out),
+      transform 500ms var(--ease-out);
+    transition-delay: calc(260ms + var(--i, 0) * 80ms);
+  }
+
+  .js [data-reveal].is-in .stagger {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-reveal] .check path {
+    stroke-dasharray: 16;
+    stroke-dashoffset: 16;
+    transition: stroke-dashoffset 500ms var(--ease-out);
+    transition-delay: calc(420ms + var(--i, 0) * 80ms);
+  }
+
+  .js [data-reveal].is-in .check path {
+    stroke-dashoffset: 0;
+  }
+
+  .reveal-word {
+    display: inline-block;
+  }
+
+  .js [data-reveal] .reveal-word {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(8px);
+    transition:
+      opacity 700ms var(--ease-out),
+      transform 700ms var(--ease-out),
+      filter 700ms var(--ease-out);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  .js [data-reveal].is-in .reveal-word {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .border-beam {
+    animation: spin 7s linear infinite;
+  }
+
+  .sweep {
+    animation: sweep 5.5s linear infinite;
+  }
+
+  .twinkle {
+    animation: twinkle 4.2s ease-in-out infinite;
+  }
+
+  .twinkle-slow {
+    animation: twinkle 5.6s ease-in-out -2s infinite;
+  }
+}
+
+/* Reduced motion keeps the fades and drops everything that travels. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .word,
+  .rise,
+  .card-in {
+    animation: fade-in 200ms ease both;
+  }
+
+  .border-beam,
+  .twinkle,
+  .twinkle-slow,
+  .live-dot {
+    animation: none;
+  }
+
+  .js [data-reveal],
+  .js [data-reveal="blur"] {
+    filter: none;
+    transform: none;
+    transition: opacity 200ms ease;
+  }
+
+  .js [data-reveal] .stagger,
+  .js [data-reveal] .reveal-word,
+  .js [data-reveal]:not(.is-in) .spot-visual,
+  .tour-panel img,
+  .tour-phone,
+  .tilt,
+  .btn:hover svg {
+    filter: none;
+    transform: none;
+  }
+
+  .js [data-reveal] .check path {
+    stroke-dashoffset: 0;
+  }
+
+  .js .faq-a,
+  .js .faq-a p,
+  .faq-icon,
+  .faq-icon-bar,
+  .tour-panel {
+    transition-duration: 1ms;
+  }
+
+  .sky-glow,
+  .shoot,
+  .drive {
+    animation: none;
+  }
+
+  .header-bar,
+  .nav-pill,
+  .menu-sheet,
+  .menu-link,
+  .menu-actions,
+  .menu-icon span,
+  .skip-link {
+    transition-duration: 1ms;
+    transition-delay: 0ms;
+  }
+
+  .menu-sheet,
+  .menu-link,
+  .menu-actions {
+    transform: none;
+  }
+
+  .js [data-reveal] .footer-mark {
+    transform: none;
+  }
+
+  .footer-top:hover svg {
+    transform: none;
+  }
+
+  .spot:hover .spot-visual,
+  .step:hover .step-icon {
+    transform: none;
+  }
+
+  .sweep {
+    display: none;
+  }
+}

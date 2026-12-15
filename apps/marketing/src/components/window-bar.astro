@@ -1,0 +1,15 @@
+---
+type Props = { label: string };
+
+const { label } = Astro.props;
+---
+
+<div
+  aria-hidden="true"
+  class="relative flex h-9 items-center gap-1.5 border-b border-[#e7e5df] bg-[#f1f0ec] px-3.5"
+>
+  <span class="size-2.5 rounded-full bg-[#d9d6ce]"></span>
+  <span class="size-2.5 rounded-full bg-[#d9d6ce]"></span>
+  <span class="size-2.5 rounded-full bg-[#d9d6ce]"></span>
+  <span class="absolute inset-x-0 text-center text-[12px] text-[#77746c]">{label}</span>
+</div>

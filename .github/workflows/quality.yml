@@ -1,0 +1,87 @@
+name: Quality
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --audit-level=high
+      - run: pnpm check
+      - run: pnpm check-types
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm generate:api-client
+      - name: Check generated OpenAPI, SDK and web routes
+        run: |
+          changes=$(git status --porcelain -- packages/api-client/openapi.json packages/api-client/src/generated apps/web/src/routeTree.gen.ts)
+          if [ -n "$changes" ]; then
+            echo "$changes"
+            echo "Regenerate the client and routes and commit the changes."
+            exit 1
+          fi
+
+  mobile:
+    name: Expo bundles
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXPO_PUBLIC_API_URL: http://localhost:3000
+      EXPO_PUBLIC_WEB_URL: http://localhost:5173
+      EXPO_NO_TELEMETRY: "1"
+      EXPO_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @roadvant/mobile exec expo export --platform ios --max-workers 2 --output-dir dist/ios
+      - run: pnpm --filter @roadvant/mobile exec expo export --platform android --max-workers 2 --output-dir dist/android
+
+  database:
+    name: API ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [integration, e2e]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @roadvant/email build
+      - run: pnpm --filter @roadvant/api test:${{ matrix.suite }}

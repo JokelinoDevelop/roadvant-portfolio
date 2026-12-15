@@ -1,0 +1,368 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "id": "ce538495-98b2-444f-9c3f-7ba315bac980",
+  "prevIds": ["953c0698-64c1-4964-9ddf-e7e7a8503028"],
+  "ddl": [
+    {
+      "name": "progress_commands",
+      "entityType": "tables"
+    },
+    {
+      "name": "tracking_metadata",
+      "entityType": "tables"
+    },
+    {
+      "name": "tracking_points",
+      "entityType": "tables"
+    },
+    {
+      "name": "tracking_sessions",
+      "entityType": "tables"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "accountId",
+      "entityType": "columns",
+      "table": "progress_commands"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "requestId",
+      "entityType": "columns",
+      "table": "progress_commands"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "action",
+      "entityType": "columns",
+      "table": "progress_commands"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "''",
+      "generated": null,
+      "name": "stopId",
+      "entityType": "columns",
+      "table": "progress_commands"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "commandId",
+      "entityType": "columns",
+      "table": "progress_commands"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "createdAt",
+      "entityType": "columns",
+      "table": "progress_commands"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "key",
+      "entityType": "columns",
+      "table": "tracking_metadata"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "value",
+      "entityType": "columns",
+      "table": "tracking_metadata"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "sessionId",
+      "entityType": "columns",
+      "table": "tracking_points"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "sequence",
+      "entityType": "columns",
+      "table": "tracking_points"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "clientCapturedAt",
+      "entityType": "columns",
+      "table": "tracking_points"
+    },
+    {
+      "type": "real",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "latitude",
+      "entityType": "columns",
+      "table": "tracking_points"
+    },
+    {
+      "type": "real",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "longitude",
+      "entityType": "columns",
+      "table": "tracking_points"
+    },
+    {
+      "type": "real",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "accuracy",
+      "entityType": "columns",
+      "table": "tracking_points"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "id",
+      "entityType": "columns",
+      "table": "tracking_sessions"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "accountId",
+      "entityType": "columns",
+      "table": "tracking_sessions"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "installationId",
+      "entityType": "columns",
+      "table": "tracking_sessions"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "requestId",
+      "entityType": "columns",
+      "table": "tracking_sessions"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "clientStartedAt",
+      "entityType": "columns",
+      "table": "tracking_sessions"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "serverStartedAt",
+      "entityType": "columns",
+      "table": "tracking_sessions"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "false",
+      "generated": null,
+      "name": "collecting",
+      "entityType": "columns",
+      "table": "tracking_sessions"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "0",
+      "generated": null,
+      "name": "nextSequence",
+      "entityType": "columns",
+      "table": "tracking_sessions"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "lastCapturedAt",
+      "entityType": "columns",
+      "table": "tracking_sessions"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "stoppedAt",
+      "entityType": "columns",
+      "table": "tracking_sessions"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "stopCommandId",
+      "entityType": "columns",
+      "table": "tracking_sessions"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "stopReason",
+      "entityType": "columns",
+      "table": "tracking_sessions"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "false",
+      "generated": null,
+      "name": "stopAcknowledged",
+      "entityType": "columns",
+      "table": "tracking_sessions"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "warning",
+      "entityType": "columns",
+      "table": "tracking_sessions"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "0",
+      "generated": null,
+      "name": "rejectedPoints",
+      "entityType": "columns",
+      "table": "tracking_sessions"
+    },
+    {
+      "columns": ["sessionId"],
+      "tableTo": "tracking_sessions",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "nameExplicit": false,
+      "name": "fk_tracking_points_sessionId_tracking_sessions_id_fk",
+      "entityType": "fks",
+      "table": "tracking_points"
+    },
+    {
+      "columns": ["accountId", "requestId", "action", "stopId"],
+      "nameExplicit": false,
+      "name": "progress_commands_pk",
+      "entityType": "pks",
+      "table": "progress_commands"
+    },
+    {
+      "columns": ["sessionId", "sequence"],
+      "nameExplicit": false,
+      "name": "tracking_points_pk",
+      "entityType": "pks",
+      "table": "tracking_points"
+    },
+    {
+      "columns": ["key"],
+      "nameExplicit": false,
+      "name": "tracking_metadata_pk",
+      "table": "tracking_metadata",
+      "entityType": "pks"
+    },
+    {
+      "columns": ["id"],
+      "nameExplicit": false,
+      "name": "tracking_sessions_pk",
+      "table": "tracking_sessions",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        {
+          "value": "(1)",
+          "isExpression": true
+        }
+      ],
+      "isUnique": true,
+      "where": "\"tracking_sessions\".\"stopAcknowledged\" = 0",
+      "origin": "manual",
+      "name": "tracking_one_unresolved_session",
+      "entityType": "indexes",
+      "table": "tracking_sessions"
+    }
+  ],
+  "renames": []
+}

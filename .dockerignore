@@ -1,0 +1,17 @@
+**/node_modules
+**/dist
+**/.output
+**/.turbo
+**/coverage
+**/*.tsbuildinfo
+**/.env
+**/.env.*
+!**/.env.template
+.git
+.claude
+.agents
+.superpowers
+.vscode
+.zed
+apps/mobile
+apps/api/.openapi-dist

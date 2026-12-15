@@ -1,0 +1,1 @@
+ALTER TABLE "driver_cancellation_email_intents" RENAME TO "driver_cancellation_emails";

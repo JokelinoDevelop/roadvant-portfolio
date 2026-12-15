@@ -1,0 +1,101 @@
+---
+import Lockup from "../assets/roadvant-lockup.svg";
+import Wordmark from "../assets/roadvant-wordmark.svg";
+import { appLinks } from "../links";
+
+const year = new Date().getFullYear();
+
+const columns = [
+  {
+    links: [
+      { href: "#how-it-works", label: "How it works" },
+      { href: "#features", label: "Product" },
+      { href: "#pricing", label: "Pricing" },
+      { href: "#faq", label: "Questions" },
+    ],
+    title: "Product",
+  },
+  {
+    links: [
+      { href: appLinks.signIn, label: "Sign in" },
+      { href: appLinks.register, label: "Start free" },
+    ],
+    title: "Account",
+  },
+  {
+    links: [
+      { href: appLinks.privacy, label: "Privacy" },
+      { href: appLinks.terms, label: "Terms" },
+    ],
+    title: "Legal",
+  },
+];
+---
+
+<footer class="overflow-hidden">
+  <div class="container-page">
+    <div
+      class="grid gap-x-16 gap-y-12 border-t border-line pt-12 md:pt-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
+    >
+      <div data-reveal class="flex max-w-[340px] flex-col items-start gap-4">
+        <a href="/" data-home aria-label="Roadvant home"><Lockup class="h-[22px] w-auto" /></a>
+        <p class="text-[14.5px] leading-[1.6] text-muted">
+          Dispatch, live tracking and proof of delivery for small and mid-sized carriers.
+        </p>
+        <a class="footer-badge" href={appLinks.register}>
+          <span class="live-dot size-[7px] rounded-full bg-success"></span>
+          Free during early access
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 gap-x-8 gap-y-10 text-[14.5px] sm:grid-cols-3">
+        {
+          columns.map((column, index) => (
+            <nav
+              data-reveal
+              style={`--delay:${80 + index * 70}ms`}
+              aria-labelledby={`footer-${index}`}
+              class="flex flex-col gap-3.5"
+            >
+              <h2 id={`footer-${index}`} class="eyebrow">
+                {column.title}
+              </h2>
+              <ul class="flex flex-col gap-0.5">
+                {column.links.map((link) => (
+                  <li>
+                    <a class="footer-link" href={link.href}>
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))
+        }
+      </div>
+    </div>
+
+    <div data-reveal class="mt-12 md:mt-16">
+    <div class="flex flex-wrap items-center justify-between gap-4 text-[13px] text-muted">
+      <span>© {year} Roadvant</span>
+      <a href="#main" data-home class="footer-top">
+        Back to top
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path
+            d="M8 13V3M4 7l4-4 4 4"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    </div>
+
+    <!-- The wordmark, set large and sunk below the page edge. -->
+    <div aria-hidden="true" class="footer-mark mt-8 md:mt-10">
+      <Wordmark class="h-auto w-full" />
+    </div>
+    </div>
+  </div>
+</footer>

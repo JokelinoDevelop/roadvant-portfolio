@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 256" fill="none">
+  <rect width="288" height="256" fill="#f2f3f5"/>
+  <g transform="rotate(-14 144 128)">
+    <g fill="#e7e9ed"><rect x="175.7" y="54.9" width="19.4" height="17" rx="2"/><rect x="204.1" y="54.9" width="19.4" height="17" rx="2"/><rect x="232.4" y="54.9" width="19.4" height="17" rx="2"/><rect x="175.7" y="80.8" width="19.4" height="17" rx="2"/><rect x="260.8" y="80.8" width="19.4" height="17" rx="2"/><rect x="204.1" y="106.8" width="19.4" height="17" rx="2"/><rect x="260.8" y="106.8" width="19.4" height="17" rx="2"/><rect x="118.9" y="132.8" width="19.4" height="17" rx="2"/><rect x="175.7" y="132.8" width="19.4" height="17" rx="2"/><rect x="90.5" y="54.9" width="19.4" height="17" rx="2"/></g>
+    <path d="M-27.5-80V340M0.9-80V340M29.3-80V340M57.6-80V340M86-80V340M114.4-80V340M171.2-80V340M199.5-80V340M227.9-80V340M256.3-80V340M284.7-80V340M313.1-80V340M-80 -53.7H370M-80 -27.7H370M-80 -1.7H370M-80 24.3H370M-80 50.3H370M-80 76.3H370M-80 128.3H370M-80 154.3H370M-80 180.3H370M-80 232.3H370M-80 258.4H370M-80 284.4H370M-80 310.4H370" stroke="#ffffff" stroke-width="2.25"/>
+  </g>
+  <path d="M176 216c12-18 30-34 56-50 26-16 42-34 68-46v50c-16 6-30 18-44 32-18 18-36 30-54 54h-30c0-14 2-28 4-40z" fill="#e7f6ee"/>
+  <rect x="89" y="53.4" width="50.8" height="20" rx="2.5" transform="rotate(-14 144 128)" fill="#e7f6ee"/>
+  <path d="M300 127c-28 4-42 19-54 35-14 20-32 30-50 42s-30 32-36 58h24c4-20 14-34 28-42 20-12 38-24 50-44 10-16 22-24 38-26z" fill="#ebedff"/>
+  <g transform="rotate(-14 144 128)">
+    <path d="M142.8-80V340M-80 102.3H370M-80 206.3H370" stroke="#e4e6ea" stroke-width="8"/>
+    <path d="M142.8-80V340M-80 102.3H370M-80 206.3H370" stroke="#ffffff" stroke-width="6"/>
+  </g>
+  <path d="M-12 238c52-14 92-40 124-52 38-12 64-8 94-20 34-14 56-42 94-54" stroke="#5e6470" stroke-opacity=".16" stroke-width="12" stroke-linecap="round"/>
+  <path d="M-12 238c52-14 92-40 124-52 38-12 64-8 94-20 34-14 56-42 94-54" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+  <g transform="rotate(-14 144 128)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M57.6 102.4H221.9q6 0 6-6V80.9" stroke="#3d4eea" stroke-opacity=".14" stroke-width="16"/>
+    <path d="M57.6 102.4H221.9q6 0 6-6V80.9" stroke="#ffffff" stroke-width="6.5"/>
+    <path d="M57.6 102.4H221.9q6 0 6-6V80.9" stroke="#3d4eea" stroke-width="3.5"/>
+  </g>
+</svg>

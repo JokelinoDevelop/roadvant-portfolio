@@ -1,0 +1,1 @@
+CREATE INDEX "driver_requests_delivery_created_idx" ON "driver_requests" ("delivery_id","created_at");

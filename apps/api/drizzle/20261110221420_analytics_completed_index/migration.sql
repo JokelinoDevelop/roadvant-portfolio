@@ -1,0 +1,1 @@
+CREATE INDEX "deliveries_organization_completed_at_idx" ON "deliveries" ("organization_id","completed_at") WHERE "status" = 'completed';

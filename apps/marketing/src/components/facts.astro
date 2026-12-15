@@ -1,0 +1,44 @@
+---
+const facts = [
+  {
+    body: "Tracking runs on the driver's phone, and only while a load is active.",
+    title: "No hardware to install",
+  },
+  {
+    body: "Send a tracking link. Your customer follows the load without an account.",
+    title: "No login for customers",
+  },
+  {
+    body: "Brokered to a carrier or run by your own driver, on the same board.",
+    title: "Your trucks and carriers",
+  },
+  {
+    body: "Dispatchers work the load. Only the roles you choose see pay and margin.",
+    title: "Margin stays private",
+  },
+];
+---
+
+<section aria-label="Why carriers pick Roadvant" class="container-page pb-20 md:pb-28">
+  <ul
+    class="grid grid-cols-1 border-y border-dashed border-dash sm:grid-cols-2 lg:grid-cols-4"
+  >
+    {
+      facts.map((fact, index) => (
+        <li
+          data-reveal
+          style={`--delay:${index * 70}ms`}
+          class:list={[
+            "flex flex-col gap-1.5 border-dashed border-dash py-6 pr-6",
+            index > 0 && "max-sm:border-t lg:border-l lg:pl-6",
+            index % 2 === 1 && "sm:max-lg:border-l sm:max-lg:pl-6",
+            index > 1 && "sm:max-lg:border-t",
+          ]}
+        >
+          <h2 class="text-[15.5px] font-medium tracking-[-0.015em]">{fact.title}</h2>
+          <p class="text-[14px] leading-[1.55] text-muted">{fact.body}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

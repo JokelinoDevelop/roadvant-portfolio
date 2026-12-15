@@ -1,0 +1,1 @@
+ALTER TABLE `tracking_sessions` ADD `rejectedPoints` integer DEFAULT 0 NOT NULL;

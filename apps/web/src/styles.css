@@ -1,0 +1,669 @@
+@import "@fontsource-variable/geist/wght.css";
+@import "@fontsource-variable/geist-mono/wght.css";
+@import "tw-animate-css";
+@import "./component-variants.css";
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens (design reference: docs/design/web.md).
+ * Warm-neutral UI with one indigo accent and navy primary actions. The accent
+ * (`--info`, `--ring`, `--primary-text`) is reserved for focus, selection, the
+ * next stop and "soon" times. Green, red and amber carry time state only: the solid value marks
+ * glyphs and bars, `-text` is readable text, `-soft` fills reason chips.
+ * Charts are the exception: `--chart-1…5` is a fixed-order categorical
+ * palette (blue, orange, aqua, yellow, magenta), validated for colour-vision
+ * deficiency in both themes. Assign series in that order, never cycled.
+ */
+:root {
+  --background: #ffffff;
+  --foreground: #1a1917;
+  --card: #ffffff;
+  --card-foreground: #1a1917;
+  --popover: #ffffff;
+  --popover-foreground: #1a1917;
+  --primary: #0e1530;
+  --primary-foreground: #ffffff;
+  --primary-text: #3d4eea;
+  --secondary: #efece7;
+  --secondary-foreground: #1a1917;
+  --muted: #f6f5f2;
+  --muted-foreground: #5c5a55;
+  --subtle-foreground: #68655f;
+  --accent: #f3f1ed;
+  --accent-foreground: #1a1917;
+  --selected: #f1f2fe;
+  --track: #e9e6e0;
+  --destructive: #c7281c;
+  --destructive-foreground: #ffffff;
+  --destructive-text: #b3261e;
+  --destructive-soft: #fbe4e1;
+  --success: #0f766e;
+  --success-foreground: #ffffff;
+  --success-text: #0b5c56;
+  --success-soft: #e3f4f1;
+  --warning: #b7791f;
+  --warning-foreground: #ffffff;
+  --warning-text: #8a5a0a;
+  --warning-soft: #fbf0d9;
+  --info: #3d4eea;
+  --info-foreground: #ffffff;
+  --info-soft: #e8eaff;
+  --border: #e9e6e0;
+  --input: #dcd9d2;
+  --ring: #3d4eea;
+  --chart-1: #2a78d6;
+  --chart-2: #eb6834;
+  --chart-3: #1baf7a;
+  --chart-4: #eda100;
+  --chart-5: #e87ba4;
+  --sidebar: #f6f5f2;
+  --sidebar-foreground: #5c5a55;
+  --sidebar-primary: #0e1530;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e9e6e0;
+  --sidebar-accent-foreground: #1a1917;
+  --sidebar-hover: #eeebe6;
+  --sidebar-border: #e9e6e0;
+  --sidebar-ring: #3d4eea;
+  --skeleton: #eeebe6;
+  --wash: #fbfaf8;
+  --border-soft: #f0eeea;
+  --mark-off: #c4c0b7;
+  --track-line: #d8d4cc;
+  --input-strong: #b9b5ad;
+  --primary-highlight: #1d2757;
+  --brand-highlight: #26327a;
+  --destructive-ink: #8f1c13;
+  --info-ink: #2a37b8;
+  /* Stage bar steps, light to full accent: booked, dispatched, at pickup. */
+  --stage-1: #d4d8fb;
+  --stage-2: #aab2f6;
+  --stage-3: #7985f0;
+  --toast: #0e1530;
+  --toast-foreground: #ffffff;
+  --toast-action: #c5cbfa;
+  --toast-destructive: #7a1a14;
+  --map: #0b1128;
+  --map-foreground: #d5daf2;
+  --map-muted: #aab2d8;
+  --map-overlay: rgb(13 19 48 / 0.55);
+  /* Basemap inside the navy panel: water darker than land, as on the boards. */
+  --map-water: #080d22;
+  --map-land: #111a40;
+  --map-road: #1b2554;
+  --map-road-major: #283470;
+  --map-border: #3a4790;
+  --map-label: #8f9bd8;
+  --map-label-halo: #0b1128;
+  --map-on-time: #5eead4;
+  --map-at-risk: #f5c56b;
+  --map-late: #ff8f80;
+  --map-stale: #f5c56b;
+  /* Company zones on the navy map, by kind; restricted reads as a warning. */
+  --map-zone-yard: #5eead4;
+  --map-zone-rest-area: #b9c1e6;
+  --map-zone-restricted: #ff8f80;
+  --map-zone-other: #8f9bd8;
+  --scrim: rgb(20 18 14 / 0.4);
+  --shadow-control: 0 1px 2px rgb(26 25 23 / 0.05);
+  --shadow-popover:
+    0 0 0 1px rgb(26 25 23 / 0.08), 0 18px 44px -10px rgb(26 25 23 / 0.32);
+  --shadow-card: 0 1px 3px rgb(26 25 23 / 0.06);
+  --shadow-dialog: 0 30px 80px -20px rgb(14 21 48 / 0.55);
+  --shadow-primary:
+    0 1px 2px rgb(14 21 48 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.14);
+  --shadow-toast: 0 14px 32px -10px rgb(14 21 48 / 0.55);
+  --shadow-map:
+    0 1px 2px rgb(14 21 48 / 0.2), 0 18px 40px -18px rgb(14 21 48 / 0.55);
+}
+
+/*
+ * Dark theme: warm charcoal surfaces in the same order as light (canvas under
+ * cards under popovers, each a step lighter), hairline borders instead of
+ * shadows, and lifted versions of the indigo accent and the three time-state
+ * colours so each stays at least WCAG AA on cards and on its own soft fill.
+ * The main action turns ivory: navy cannot read as primary on a dark page,
+ * and indigo stays reserved for the accent. The map keeps the same navy in both
+ * themes (MapLibre reads it once) and gains a faint indigo ring, so it stands
+ * apart from the charcoal page by hue and edge rather than brightness.
+ */
+.dark {
+  --background: #1b1a18;
+  --foreground: #ecebe8;
+  --card: #1b1a18;
+  --card-foreground: #ecebe8;
+  --popover: #232220;
+  --popover-foreground: #ecebe8;
+  --primary: #f0ede7;
+  --primary-foreground: #121110;
+  --primary-text: #8e9aff;
+  --secondary: #2a2826;
+  --secondary-foreground: #ecebe8;
+  --muted: #121110;
+  --muted-foreground: #aeaba4;
+  --subtle-foreground: #a19e97;
+  --accent: #262422;
+  --accent-foreground: #ecebe8;
+  --selected: #1e2142;
+  --track: #2e2c29;
+  --destructive: #f0645b;
+  --destructive-foreground: #121110;
+  --destructive-text: #ff9d93;
+  --destructive-soft: #3e1b18;
+  --success: #2bb5a4;
+  --success-foreground: #121110;
+  --success-text: #62d6c6;
+  --success-soft: #11302c;
+  --warning: #e3a73f;
+  --warning-foreground: #121110;
+  --warning-text: #f0c372;
+  --warning-soft: #36280f;
+  --info: #8e9aff;
+  --info-foreground: #121110;
+  --info-soft: #232758;
+  --border: #2c2a27;
+  --input: #3b3935;
+  --ring: #8e9aff;
+  --chart-1: #3987e5;
+  --chart-2: #d95926;
+  --chart-3: #199e70;
+  --chart-4: #c98500;
+  --chart-5: #d55181;
+  --sidebar: #121110;
+  --sidebar-foreground: #aeaba4;
+  --sidebar-primary: #f0ede7;
+  --sidebar-primary-foreground: #121110;
+  --sidebar-accent: #262422;
+  --sidebar-accent-foreground: #ecebe8;
+  --sidebar-hover: #1e1d1b;
+  --sidebar-border: #2c2a27;
+  --sidebar-ring: #8e9aff;
+  --skeleton: #2a2825;
+  --wash: #201e1c;
+  --border-soft: #242220;
+  --mark-off: #57534c;
+  --track-line: #45423d;
+  --input-strong: #5c5952;
+  --primary-highlight: #ffffff;
+  --brand-highlight: #ffffff;
+  --destructive-ink: #ffbdb5;
+  --info-ink: #b4bcff;
+  --stage-1: #2c3370;
+  --stage-2: #4651b8;
+  --stage-3: #6d79ea;
+  --toast: #2b2926;
+  --toast-foreground: #ecebe8;
+  --toast-action: #b4bcff;
+  --toast-destructive: #5c1c17;
+  --map: #0b1128;
+  --map-foreground: #d5daf2;
+  --map-muted: #aab2d8;
+  --map-overlay: rgb(13 19 48 / 0.55);
+  --map-water: #080d22;
+  --map-land: #111a40;
+  --map-road: #1b2554;
+  --map-road-major: #283470;
+  --map-border: #3a4790;
+  --map-label: #8f9bd8;
+  --map-label-halo: #0b1128;
+  --map-on-time: #5eead4;
+  --map-at-risk: #f5c56b;
+  --map-late: #ff8f80;
+  --map-stale: #f5c56b;
+  --map-zone-yard: #5eead4;
+  --map-zone-rest-area: #b9c1e6;
+  --map-zone-restricted: #ff8f80;
+  --map-zone-other: #8f9bd8;
+  --scrim: rgb(0 0 0 / 0.6);
+  --shadow-control: none;
+  --shadow-popover:
+    0 0 0 1px rgb(255 255 255 / 0.07), 0 18px 44px -10px rgb(0 0 0 / 0.7);
+  --shadow-card: none;
+  --shadow-dialog:
+    0 0 0 1px rgb(255 255 255 / 0.07), 0 30px 80px -20px rgb(0 0 0 / 0.8);
+  --shadow-primary:
+    0 1px 2px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.6);
+  --shadow-toast:
+    0 0 0 1px rgb(255 255 255 / 0.07), 0 14px 32px -10px rgb(0 0 0 / 0.7);
+  --shadow-map:
+    0 0 0 1px rgb(143 155 216 / 0.2), 0 18px 40px -18px rgb(0 0 0 / 0.8);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-text: var(--primary-text);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-selected: var(--selected);
+  --color-track: var(--track);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-text: var(--destructive-text);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-text: var(--success-text);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-text: var(--warning-text);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-soft: var(--info-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-skeleton: var(--skeleton);
+  --color-scrim: var(--scrim);
+  --color-wash: var(--wash);
+  --color-border-soft: var(--border-soft);
+  --color-mark-off: var(--mark-off);
+  --color-track-line: var(--track-line);
+  --color-input-strong: var(--input-strong);
+  --color-primary-highlight: var(--primary-highlight);
+  --color-brand-highlight: var(--brand-highlight);
+  --color-destructive-ink: var(--destructive-ink);
+  --color-info-ink: var(--info-ink);
+  --color-stage-1: var(--stage-1);
+  --color-stage-2: var(--stage-2);
+  --color-stage-3: var(--stage-3);
+  --color-toast: var(--toast);
+  --color-toast-foreground: var(--toast-foreground);
+  --color-toast-action: var(--toast-action);
+  --color-toast-destructive: var(--toast-destructive);
+  --color-map: var(--map);
+  --color-map-foreground: var(--map-foreground);
+  --color-map-muted: var(--map-muted);
+  --color-map-on-time: var(--map-on-time);
+  --color-map-at-risk: var(--map-at-risk);
+  --color-map-late: var(--map-late);
+  --color-map-stale: var(--map-stale);
+  --color-map-zone-yard: var(--map-zone-yard);
+  --color-map-zone-rest-area: var(--map-zone-rest-area);
+  --color-map-zone-restricted: var(--map-zone-restricted);
+  --color-map-zone-other: var(--map-zone-other);
+  --color-map-overlay: var(--map-overlay);
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+
+  /* Base type is 14px; `text-sm` is the body size, `text-base` titles.
+     Nothing renders below 12px. */
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.375rem;
+  /* Intermediate sizes for dense lists and controls:
+     caps 11.5px for uppercase column and group labels, meta 12.5px for the
+     secondary line under a cell, control 13px for buttons, breadcrumbs and
+     field labels, menu 13.5px for menu and picker rows, dialog-title 17px. */
+  --text-caps: 0.71875rem;
+  --text-caps--line-height: 1rem;
+  --text-caps--letter-spacing: 0.05em;
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.125rem;
+  --text-control: 0.8125rem;
+  --text-control--line-height: 1.25rem;
+  --text-menu: 0.84375rem;
+  --text-menu--line-height: 1.25rem;
+  --text-dialog-title: 1.0625rem;
+  --text-dialog-title--line-height: 1.375rem;
+  /* Public-page headings: title 32px for the sign-in heading, hero 36px for
+     the route on the tracking page and the sign-in photo, display 40px for
+     the one big figure in the tracking card. */
+  --text-title: 2rem;
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.035em;
+  --text-hero: 2.25rem;
+  --text-hero--line-height: 1.1;
+  --text-hero--letter-spacing: -0.04em;
+  --text-display: 2.5rem;
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.045em;
+
+  /* Controls 8, cards and menus 12, dialogs 16, chips full. */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-field: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
+  --radius-4xl: 9999px;
+
+  /* A hairline lift on controls and cards; real shadows only on floating
+     layers. */
+  --shadow-2xs: var(--shadow-control);
+  --shadow-xs: var(--shadow-control);
+  --shadow-sm: var(--shadow-control);
+  --shadow: var(--shadow-control);
+  --shadow-md: var(--shadow-popover);
+  --shadow-lg: var(--shadow-popover);
+  --shadow-xl: var(--shadow-popover);
+  --shadow-2xl: var(--shadow-popover);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-dialog: var(--shadow-dialog);
+  --shadow-primary: var(--shadow-primary);
+  --shadow-toast: var(--shadow-toast);
+  --shadow-map: var(--shadow-map);
+
+  /* The live indicator's dot: a ring that grows and fades. */
+  --animate-live-pulse: live-pulse 2s ease-out infinite;
+
+  /* Side panels: the exit holds its last frame until the panel unmounts. */
+  --animate-panel-in: panel-in 150ms ease-out;
+  --animate-panel-out: panel-out 150ms ease-in forwards;
+
+  /*
+   * Motion (apps/web/AGENTS.md §10). Two curves: `emphasized` settles fast and
+   * lands softly, for anything that arrives or moves; `spring` overshoots a
+   * touch, for small marks only (a count, a check, a thumb).
+   */
+  --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+
+  /* Content that arrives after the page: fades up a few pixels. */
+  --animate-rise-in: rise-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Content that replaces a skeleton in place. */
+  --animate-fade-in: fade-in 240ms ease-out both;
+  /* A count that just changed, or a mark that confirms an action. */
+  --animate-pop: pop 360ms cubic-bezier(0.34, 1.45, 0.64, 1);
+  /* A rule or bar that draws from its start edge. */
+  --animate-grow-x: grow-x 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground text-sm;
+    letter-spacing: -0.005em;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  :where(a[href], button, [role="tab"], [role="menuitem"]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* Lucide icons at stroke 1.5; CSS overrides the 2px stroke attribute. */
+  svg.lucide {
+    stroke-width: 1.5;
+  }
+}
+
+/* Touch and hybrid devices have no reliable hover. Keep open menus visible
+   when keyboard focus moves into a portal. */
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (min-width: 48rem) {
+  .group\/row:not(:hover, :focus-within)
+    .row-actions:not(:has([data-popup-open], [aria-expanded="true"])) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/*
+ * Exact amounts of money. Geist Mono gives the comma a whole digit's width
+ * ("$1 , 225"); Geist's tabular figures are as wide as the mono ones, so
+ * columns still line up while the comma and point stay tight.
+ */
+@utility font-money {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Long-form legal text (features/legal): readable measure and spacing. */
+@layer components {
+  .legal-prose {
+    @apply text-[0.9375rem] leading-7;
+  }
+  .legal-prose p,
+  .legal-prose ul,
+  .legal-prose table {
+    @apply mt-4;
+  }
+  .legal-prose h3 {
+    @apply mt-6 font-semibold;
+  }
+  .legal-prose ul {
+    @apply list-disc space-y-1.5 pl-5;
+  }
+  .legal-prose a {
+    @apply text-primary-text underline underline-offset-4;
+  }
+  .legal-prose th,
+  .legal-prose td {
+    @apply border px-3 py-2 text-left align-top;
+  }
+  .legal-prose th {
+    @apply bg-muted/50 font-semibold;
+  }
+}
+
+/*
+ * Phones: iOS zooms into any field under 16px when it takes focus. Outside
+ * the cascade layers on purpose, so it wins over `text-sm` on every field.
+ */
+@media (max-width: 47.99rem), (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(0.75rem);
+  }
+}
+
+@keyframes panel-out {
+  to {
+    opacity: 0;
+    transform: translateX(0.75rem);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes live-pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 60%, transparent);
+  }
+
+  to {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/*
+ * Chevrons on anything that opens (menus, selects, folds) turn over while it
+ * is open, so no trigger has to say so itself.
+ */
+[aria-expanded] > svg.lucide-chevron-down {
+  transition: rotate 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[aria-expanded="true"] > svg.lucide-chevron-down {
+  rotate: 180deg;
+}
+
+/*
+ * Page changes (src/router.tsx starts a view transition of type `page` when
+ * the path changes, never for a search-only change). Only the page area
+ * moves: the old page fades out fast, the new one fades up after it. The
+ * sidebar and floating layers belong to `root`, which swaps at once, and the
+ * top bar is its own group so it stays put while its breadcrumb changes.
+ */
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(page),
+::view-transition-new(page),
+::view-transition-old(top-bar),
+::view-transition-new(top-bar) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(page),
+::view-transition-group(top-bar) {
+  animation: none;
+}
+
+::view-transition-old(page),
+::view-transition-old(top-bar) {
+  /* With no animation both images are opaque; only the new one may show. */
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:active-view-transition-type(page)::view-transition-old(page) {
+    display: block;
+    animation: page-out 90ms ease-in both;
+  }
+
+  html:active-view-transition-type(page)::view-transition-new(page) {
+    animation: page-in 220ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
+}
+
+/*
+ * Reduced motion: everything lands at once. Spinners keep turning, since a
+ * frozen spinner reads as a hang; durations stay above zero so components
+ * waiting on `transitionend` still hear it.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.animate-spin),
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The edges only fade where more tabs can be reached by scrolling. */
+@supports (animation-timeline: scroll(self inline)) {
+  [data-slot="tabs-list"]:is(
+    [data-variant="page"],
+    [data-variant="line"],
+    [data-variant="nav"]
+  ) {
+    animation: tab-edges linear;
+    animation-timeline: scroll(self inline);
+  }
+
+  @keyframes tab-edges {
+    0% {
+      mask-image: linear-gradient(
+        to right,
+        black calc(100% - 20px),
+        transparent
+      );
+    }
+    0.01%,
+    99.99% {
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 20px,
+        black calc(100% - 20px),
+        transparent
+      );
+    }
+    100% {
+      mask-image: linear-gradient(to right, transparent, black 20px);
+    }
+  }
+}

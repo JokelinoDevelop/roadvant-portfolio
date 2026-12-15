@@ -1,0 +1,57 @@
+---
+import { appLinks } from "../links";
+import Arrow from "./arrow.astro";
+
+const included = [
+  "Loads and dispatch board",
+  "Live map and tracking links",
+  "Driver app with proof of delivery",
+  "Analytics with load margin",
+];
+---
+
+<section id="pricing" class="container-page flex flex-wrap items-start gap-12 pb-24 md:pb-[136px]">
+  <div data-reveal="blur" class="flex max-w-[420px] flex-[1_1_280px] flex-col gap-3.5">
+    <div class="eyebrow">Pricing</div>
+    <h2 class="display text-[clamp(30px,2.9vw,40px)] leading-[1.08] tracking-[-0.04em]">
+      Free while in<br />
+      <span class="text-faint">early access.</span>
+    </h2>
+    <p class="text-[15.5px] leading-[1.55] text-muted">
+      Everything below is included. Paid plans come later.
+    </p>
+  </div>
+  <div
+    data-reveal
+    class="flex min-w-0 flex-[999_1_420px] flex-wrap items-end justify-between gap-8 rounded-3xl p-6 shadow-[inset_0_0_0_1px_#e1e4ee] md:p-8"
+  >
+    <div class="flex flex-col gap-[18px]">
+      <div class="flex items-baseline gap-2.5">
+        <span class="num text-[56px] leading-none tracking-[-0.05em]">$0</span>
+        <span class="text-[15px] text-muted">during early access</span>
+      </div>
+      <ul class="grid grid-cols-1 gap-x-8 gap-y-2.5 text-[14.5px] text-[#2b3150] sm:grid-cols-2">
+        {
+          included.map((item, index) => (
+            <li class="stagger flex items-center gap-2.5" style={`--i:${index}`}>
+              <svg aria-hidden="true" class="check shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M3.5 8.4l3 3 6-6.4"
+                  stroke="#0f766e"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <a class="btn btn-ink h-[50px] px-6 text-[16px]" href={appLinks.register}>
+      Start free
+      <Arrow />
+    </a>
+  </div>
+</section>

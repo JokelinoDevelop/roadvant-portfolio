@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none">
+  <defs><linearGradient id="rv-dark-nx" x1="26" y1="23" x2="118" y2="89" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#16181c"/><stop offset="1" stop-color="#1d1f24"/></linearGradient></defs>
+  <g fill="#08090b" fill-opacity=".035"><rect x="26" y="23" width="92" height="66" rx="10" transform="translate(1 1.5)"/><rect x="26" y="23" width="92" height="66" rx="10" transform="translate(2 3.5)"/></g>
+  <rect x="26.75" y="23.75" width="90.5" height="64.5" rx="9.25" fill="url(#rv-dark-nx)" stroke="#2a2d33" stroke-width="1.5"/>
+  <g fill="#2a2d33"><rect x="37" y="34" width="10" height="10" rx="3"/><rect x="53" y="36" width="42" height="6" rx="3"/><rect x="37" y="51" width="10" height="10" rx="3"/><rect x="53" y="53" width="30" height="6" rx="3"/><rect x="37" y="68" width="10" height="10" rx="3"/><rect x="53" y="70" width="22" height="6" rx="3"/></g>
+  <path d="M119.5 84.5l10.5 10.5" stroke="#f2f3f5" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="108" cy="73" r="16.25" fill="#16181c" stroke="#f2f3f5" stroke-width="3.5"/>
+  <circle cx="108" cy="73" r="6" stroke="#8094ff" stroke-width="2" stroke-dasharray="3.1 3.2" stroke-linecap="round"/>
+</svg>

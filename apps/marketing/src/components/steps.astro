@@ -1,0 +1,205 @@
+---
+import { Image } from "astro:assets";
+import driverRequest from "../assets/screens/driver-request.png";
+import stepBuild from "../assets/screens/step-build.png";
+import stepDeliver from "../assets/screens/step-deliver.png";
+import stepDispatch from "../assets/screens/step-dispatch.png";
+import stepTrack from "../assets/screens/step-track.png";
+import Phone from "./phone.astro";
+import WindowBar from "./window-bar.astro";
+
+const steps = [
+  {
+    alt: "A new load in Roadvant, filled from the last load on the same lane: customer, pickup place and window, and a preview of the route, miles and rate.",
+    body: "Lane, stops and rate, entered once.",
+    icon: "M10 10h8M10 14h8M10 18h5",
+    image: stepBuild,
+    label: "New load",
+    shape: "rect",
+    title: "Build",
+  },
+  {
+    alt: "A load waiting for a driver. Roadvant suggests the closest available driver, shows that they make the pickup window, and offers one button to assign them and send the request.",
+    body: "Send it to a driver. It lands in their phone app.",
+    icon: "M5.5 23c1.2-4.2 4.5-6 8.5-6s7.3 1.8 8.5 6",
+    image: stepDispatch,
+    label: "Load · waiting for a driver",
+    shape: "person",
+    title: "Dispatch",
+  },
+  {
+    alt: "The dispatch board in map view: every active load on the left with its status, and twenty trucks reporting live on a map of the United States.",
+    body: "See every truck live and know early when a stop is running late.",
+    icon: "M14 24s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z",
+    image: stepTrack,
+    label: "Dispatch board · map",
+    shape: "pin",
+    title: "Track",
+  },
+  {
+    alt: "A delivered load: delivered on time, both stops on time, no detention, proof of delivery signed by the receiver, and the journey with arrival and departure times.",
+    body: "Photo and signature at the door, saved on the load.",
+    icon: "M8.5 14.5l3.8 3.8 7.5-8",
+    image: stepDeliver,
+    label: "Load · delivered",
+    shape: "check",
+    title: "Deliver",
+  },
+] as const;
+---
+
+<section id="how-it-works" data-tour class="container-page pt-10 pb-24 md:pb-[120px]">
+  <div class="flex flex-wrap gap-x-12 gap-y-8">
+    <div data-reveal="blur" class="flex max-w-[360px] flex-[1_1_280px] flex-col gap-3.5">
+      <div class="eyebrow">How it works</div>
+      <h2 class="display text-[clamp(30px,2.9vw,40px)] leading-[1.08] tracking-[-0.04em]">
+        From booked to delivered,<br />
+        <span class="text-faint">in four steps.</span>
+      </h2>
+    </div>
+    <div
+      role="tablist"
+      aria-label="How it works"
+      data-reveal
+      class="grid min-w-0 flex-[999_1_560px] grid-cols-2 lg:grid-cols-4"
+    >
+      {
+        steps.map((step, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tour-tab-${index}`}
+            aria-controls={`tour-panel-${index}`}
+            aria-selected={index === 0 ? "true" : "false"}
+            tabindex={index === 0 ? 0 : -1}
+            class:list={[
+              "step relative flex cursor-pointer flex-col gap-2.5 border-t border-dashed border-dash py-6 pr-5 text-left md:py-7",
+              index > 0 && "lg:border-l lg:pl-6",
+              index % 2 === 1 && "max-lg:border-l max-lg:pl-5",
+            ]}
+          >
+            <span aria-hidden="true" class="tour-track">
+              <span class="tour-bar" />
+            </span>
+            <span class="flex items-center justify-between">
+              <svg
+                aria-hidden="true"
+                class="step-icon"
+                width="28"
+                height="28"
+                viewBox="0 0 28 28"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                {step.shape === "rect" && <rect x="5" y="4" width="18" height="20" rx="3" />}
+                {step.shape === "person" && <circle cx="14" cy="10" r="4.5" />}
+                {step.shape === "pin" && <circle cx="14" cy="12" r="2.5" />}
+                {step.shape === "check" && <circle cx="14" cy="14" r="10" />}
+                <path d={step.icon} />
+              </svg>
+              <span aria-hidden="true" class="font-mono text-[12.5px] text-faint">
+                0{index + 1}
+              </span>
+            </span>
+            <span class="step-title text-[17px] font-medium tracking-[-0.02em]">{step.title}</span>
+            <span class="text-[14.5px] leading-[1.55] text-muted">{step.body}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div
+    data-reveal
+    data-tour-stage
+    class="window mt-8 overflow-hidden rounded-[18px] bg-[#f6f5f1] md:mt-10"
+  >
+    <div class="grid">
+      {
+        steps.map((step, index) => (
+          <div
+            role="tabpanel"
+            id={`tour-panel-${index}`}
+            aria-labelledby={`tour-tab-${index}`}
+            data-active={index === 0 ? "" : undefined}
+            class="tour-panel col-start-1 row-start-1"
+          >
+            <WindowBar label={step.label} />
+            <div class="relative aspect-[5/4] overflow-hidden sm:aspect-[2072/1380]">
+              <Image
+                src={step.image}
+                alt={step.alt}
+                widths={[720, 1180, 1760, 2072]}
+                sizes="(min-width: 1240px) 1176px, (min-width: 640px) 94vw, 720px"
+                class="h-auto w-[640px] max-w-none sm:w-full"
+              />
+              {step.title === "Dispatch" && (
+                <div class="tour-phone absolute right-[5%] bottom-[-18%] hidden w-[21%] md:block">
+                  <Phone
+                    src={driverRequest}
+                    alt="The same request in the driver app: lane, rate, three stops with their windows, and a slide to accept."
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  // The four steps play as a tour: each tab fills a bar, then hands over.
+  for (const tour of document.querySelectorAll<HTMLElement>("[data-tour]")) {
+    const tabs = [...tour.querySelectorAll<HTMLElement>('[role="tab"]')];
+    const panels = [...tour.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const stage = tour.querySelector<HTMLElement>("[data-tour-stage]");
+
+    const select = (index: number) => {
+      for (const [position, tab] of tabs.entries()) {
+        const selected = position === index;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[position]?.toggleAttribute("data-active", selected);
+      }
+    };
+
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener("click", () => select(index));
+
+      // A finished bar hands over to the next step.
+      tab.addEventListener("animationend", (event) => {
+        if (event.target instanceof HTMLElement && event.target.classList.contains("tour-bar")) {
+          select((index + 1) % tabs.length);
+        }
+      });
+
+      tab.addEventListener("keydown", (event) => {
+        const move = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+
+        if (move) {
+          const next = (index + move + tabs.length) % tabs.length;
+          select(next);
+          tabs[next]?.focus();
+        }
+      });
+    }
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      tour.classList.add("is-playing", "is-paused");
+
+      // Play only while the screenshots are on screen and not being read.
+      new IntersectionObserver(
+        ([entry]) => tour.classList.toggle("is-paused", !entry?.isIntersecting),
+        { threshold: 0.35 }
+      ).observe(stage ?? tour);
+
+      stage?.addEventListener("pointerenter", () => tour.classList.add("is-held"));
+      stage?.addEventListener("pointerleave", () => tour.classList.remove("is-held"));
+    }
+  }
+</script>

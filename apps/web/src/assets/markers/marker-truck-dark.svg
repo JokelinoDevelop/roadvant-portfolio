@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" width="56" height="56" fill="none">
+  <defs>
+    <radialGradient id="rv-dark-truck-shadow"><stop offset=".72" stop-color="#08090b" stop-opacity=".2"/><stop offset="1" stop-color="#08090b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rv-dark-truck-body" x1="14" y1="12" x2="42" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f2f3f5"/></linearGradient>
+  </defs>
+  <circle cx="29" cy="30" r="24" fill="url(#rv-dark-truck-shadow)"/>
+  <circle cx="28" cy="28" r="19" fill="#16181c"/>
+  <circle cx="28" cy="28" r="17" fill="url(#rv-dark-truck-body)"/>
+  <path d="M17 21.5h12a1.5 1.5 0 0 1 1.5 1.5v8.5h-15V23a1.5 1.5 0 0 1 1.5-1.5z" fill="#0b0c0e"/>
+  <path d="M32 31.5V26a1.5 1.5 0 0 1 1.5-1.5h2.7a1.5 1.5 0 0 1 1.3.75l2.3 4a1.5 1.5 0 0 1 .2.75v.5z" fill="#0b0c0e"/>
+  <g fill="#0b0c0e" stroke="#f2f3f5" stroke-width="1.5"><circle cx="21" cy="32" r="2.75"/><circle cx="35.5" cy="32" r="2.75"/></g>
+</svg>

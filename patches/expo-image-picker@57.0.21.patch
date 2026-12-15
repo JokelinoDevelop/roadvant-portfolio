@@ -1,0 +1,54 @@
+diff --git a/android/src/main/java/expo/modules/imagepicker/ImagePickerModule.kt b/android/src/main/java/expo/modules/imagepicker/ImagePickerModule.kt
+index 50663d81d25054ebf5456fa465ba4d17a14bbe34..ae221d5698a63bac2aa7c2213d8f5df79d3e7b90 100644
+--- a/android/src/main/java/expo/modules/imagepicker/ImagePickerModule.kt
++++ b/android/src/main/java/expo/modules/imagepicker/ImagePickerModule.kt
+@@ -28,7 +28,10 @@ import expo.modules.kotlin.functions.Coroutine
+ import expo.modules.kotlin.modules.Module
+ import expo.modules.kotlin.modules.ModuleDefinition
+ import expo.modules.kotlin.weak
++import kotlinx.coroutines.CancellationException
+ import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.Job
++import kotlinx.coroutines.currentCoroutineContext
+ import kotlinx.coroutines.suspendCancellableCoroutine
+ import kotlinx.coroutines.withContext
+ import java.io.File
+@@ -97,6 +100,12 @@ class ImagePickerModule : Module() {
+ 
+     // endregion
+ 
++    OnActivityDestroys {
++      // The open picker's result callback is unregistered with the activity, so its
++      // call would never settle and `isPickerOpen` would block every later launch.
++      pickerJob?.cancel(CancellationException("The activity was destroyed while the picker was open"))
++    }
++
+     RegisterActivityContracts {
+       cameraLauncher = registerForActivityResult(
+         CameraContract(this@ImagePickerModule)
+@@ -135,6 +144,9 @@ class ImagePickerModule : Module() {
+ 
+   private var isPickerOpen = false
+ 
++  @Volatile
++  private var pickerJob: Job? = null
++
+   private fun createPermissionsDecorator(promise: Promise): PermissionsResponseListener {
+     val weakContext = appContext.reactContext.weak()
+     return PermissionsResponseListener { permissionsMap ->
+@@ -205,6 +217,7 @@ class ImagePickerModule : Module() {
+       }
+ 
+       isPickerOpen = true
++      pickerJob = currentCoroutineContext()[Job]
+       var result = launchPicker(pickerLauncher)
+       if (
+         !options.allowsMultipleSelection &&
+@@ -225,6 +238,7 @@ class ImagePickerModule : Module() {
+       return ImagePickerResponse(canceled = true)
+     } finally {
+       isPickerOpen = false
++      pickerJob = null
+     }
+   }
+ 

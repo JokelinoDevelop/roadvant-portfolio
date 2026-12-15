@@ -1,0 +1,1 @@
+ALTER TYPE "tracking_end_reason" ADD VALUE 'collection_failure' BEFORE 'device_recovery';

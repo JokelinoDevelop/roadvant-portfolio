@@ -1,0 +1,47 @@
+{
+  "name": "roadvant",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "make start-local && turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "check-types": "turbo run check-types",
+    "check": "ultracite check",
+    "fix": "ultracite fix",
+    "prepare": "lefthook install",
+    "db:generate": "pnpm --filter @roadvant/api db:generate",
+    "db:push": "pnpm --filter @roadvant/api db:push",
+    "db:migrate": "pnpm --filter @roadvant/api db:migrate",
+    "db:studio": "pnpm --filter @roadvant/api db:studio",
+    "db:check": "pnpm --filter @roadvant/api db:check",
+    "db:pull": "pnpm --filter @roadvant/api db:pull",
+    "db:seed": "pnpm --filter @roadvant/api db:seed",
+    "db:seed:refresh": "pnpm --filter @roadvant/api db:seed:refresh",
+    "simulate": "pnpm --filter @roadvant/api simulate",
+    "auth:generate": "pnpm --filter @roadvant/api auth:generate",
+    "generate:openapi": "pnpm --filter @roadvant/api generate:openapi && pnpm exec oxfmt --write packages/api-client/openapi.json",
+    "generate:client": "pnpm --filter @roadvant/api-client generate:client",
+    "generate:api-client": "pnpm generate:openapi && pnpm generate:client"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@commitlint/types": "^21.2.3",
+    "@shadcn/lint": "^0.1.0",
+    "@stylistic/eslint-plugin": "^5.10.0",
+    "@tanstack/eslint-plugin-router": "^1.162.0",
+    "@typescript/native-preview": "catalog:",
+    "lefthook": "^2.1.9",
+    "oxfmt": "^0.54.0",
+    "oxlint": "^1.82.0",
+    "turbo": "^2.9.16",
+    "ultracite": "7.12.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.14.0"
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" width="56" height="56" fill="none">
+  <defs>
+    <radialGradient id="rv-quiet-shadow"><stop offset=".72" stop-color="{shadow}" stop-opacity=".2"/><stop offset="1" stop-color="{shadow}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rv-quiet-body" x1="14" y1="12" x2="42" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{puckLit}"/><stop offset="1" stop-color="{puck}"/></linearGradient>
+  </defs>
+  <circle cx="29" cy="30" r="24" fill="url(#rv-quiet-shadow)"/>
+  <circle cx="28" cy="28" r="19" fill="{rim}"/>
+  <circle cx="28" cy="28" r="17" fill="url(#rv-quiet-body)"/>
+  <path d="M17 21.5h12a1.5 1.5 0 0 1 1.5 1.5v8.5h-15V23a1.5 1.5 0 0 1 1.5-1.5z" fill="{onPuck}"/>
+  <path d="M32 31.5V26a1.5 1.5 0 0 1 1.5-1.5h2.7a1.5 1.5 0 0 1 1.3.75l2.3 4a1.5 1.5 0 0 1 .2.75v.5z" fill="{onPuck}"/>
+  <g fill="{onPuck}" stroke="{puck}" stroke-width="1.5"><circle cx="21" cy="32" r="2.75"/><circle cx="35.5" cy="32" r="2.75"/></g>
+  <circle cx="41.5" cy="14.5" r="6" fill="{rim}"/>
+  <circle cx="41.5" cy="14.5" r="4" fill="{warning}"/>
+</svg>

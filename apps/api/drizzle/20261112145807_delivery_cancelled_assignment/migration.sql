@@ -1,0 +1,2 @@
+ALTER TABLE "deliveries" ADD COLUMN "cancelled_assignment_id" uuid;--> statement-breakpoint
+ALTER TABLE "deliveries" ADD CONSTRAINT "deliveries_cancelled_assignment_id_driver_requests_id_fkey" FOREIGN KEY ("cancelled_assignment_id") REFERENCES "driver_requests"("id") ON DELETE SET NULL;

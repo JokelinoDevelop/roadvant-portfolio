@@ -1,0 +1,247 @@
+---
+import Lockup from "../assets/roadvant-lockup.svg";
+import { appLinks } from "../links";
+
+const sections = [
+  { href: "#how-it-works", label: "How it works" },
+  { href: "#features", label: "Product" },
+  { href: "#pricing", label: "Pricing" },
+  { href: "#faq", label: "Questions" },
+];
+---
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header data-header class="site-header sticky top-0 z-50">
+  <div class="container-page flex h-[68px] items-center">
+    <div class="header-bar flex h-[54px] w-full items-center justify-between gap-4">
+      <a href="/" data-home aria-label="Roadvant home" class="flex h-11 shrink-0 items-center">
+        <Lockup class="h-[22px] w-auto" />
+      </a>
+
+      <nav data-nav aria-label="Main" class="relative hidden text-[14.5px] text-ink-soft lg:flex">
+        <span data-nav-pill aria-hidden="true" class="nav-pill"></span>
+        {
+          sections.map((section) => (
+            <a class="nav-link" href={section.href}>
+              {section.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="flex shrink-0 items-center gap-1.5 text-[14.5px]">
+        <a class="nav-link nav-link-solo hidden sm:flex" href={appLinks.signIn}>Sign in</a>
+        <a data-header-cta class="btn header-cta h-10 px-[18px]" href={appLinks.register}>
+          Start free
+        </a>
+        <button
+          type="button"
+          data-menu-button
+          aria-expanded="false"
+          aria-controls="site-menu"
+          aria-label="Menu"
+          class="menu-button lg:hidden"
+        >
+          <span aria-hidden="true" class="menu-icon"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div data-menu-backdrop aria-hidden="true" class="menu-backdrop lg:hidden"></div>
+  <div id="site-menu" data-menu inert class="menu-sheet container-page lg:hidden">
+    <div class="menu-card">
+      <nav aria-label="Sections" class="flex flex-col">
+        {
+          sections.map((section, index) => (
+            <a class="menu-link" style={`--i:${index}`} href={section.href}>
+              {section.label}
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M6 3.5 10.5 8 6 12.5"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          ))
+        }
+      </nav>
+      <div class="menu-actions grid grid-cols-2 gap-2.5" style="--i:4">
+        <a class="btn btn-outline h-12 text-[15.5px]" href={appLinks.signIn}>Sign in</a>
+        <a class="btn btn-ink h-12 text-[15.5px]" href={appLinks.register}>Start free</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (header) {
+    // The bar becomes a floating pill once the page has scrolled under it.
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // The logo and the footer's link go back to the top without reloading.
+    for (const home of document.querySelectorAll("[data-home]")) {
+      home.addEventListener("click", (event) => {
+        event.preventDefault();
+        window.scrollTo({ behavior: still.matches ? "auto" : "smooth", top: 0 });
+        history.replaceState(null, "", location.pathname);
+      });
+    }
+
+    // The header's button stays quiet while the hero's own button is on screen.
+    const heroCta = document.querySelector("[data-hero-cta]");
+
+    if (heroCta) {
+      new IntersectionObserver(([entry]) => {
+        header.classList.toggle("cta-loud", !entry?.isIntersecting);
+      }).observe(heroCta);
+    } else {
+      header.classList.add("cta-loud");
+    }
+
+    // Section links: a pill marks the section in view and follows the pointer.
+    const nav = header.querySelector<HTMLElement>("[data-nav]");
+    const pill = header.querySelector<HTMLElement>("[data-nav-pill]");
+    const links = [...(nav?.querySelectorAll<HTMLAnchorElement>("a") ?? [])];
+    let current: HTMLAnchorElement | undefined;
+
+    const movePill = (link: HTMLAnchorElement | undefined) => {
+      if (!pill) {
+        return;
+      }
+
+      if (!link) {
+        pill.style.opacity = "0";
+
+        return;
+      }
+
+      // The first placement should not slide in from the corner.
+      if (pill.style.opacity !== "1") {
+        pill.style.transitionProperty = "opacity";
+
+        requestAnimationFrame(() => {
+          pill.style.transitionProperty = "";
+        });
+      }
+
+      pill.style.opacity = "1";
+      pill.style.width = `${link.offsetWidth}px`;
+      pill.style.transform = `translateX(${link.offsetLeft}px)`;
+    };
+
+    const setCurrent = (link: HTMLAnchorElement | undefined) => {
+      current = link;
+
+      for (const other of links) {
+        if (other === link) {
+          other.setAttribute("aria-current", "true");
+        } else {
+          other.removeAttribute("aria-current");
+        }
+      }
+
+      if (!nav?.matches(":hover")) {
+        movePill(link);
+      }
+    };
+
+    const restorePill = () => movePill(current);
+
+    for (const link of links) {
+      link.addEventListener("pointerenter", () => movePill(link));
+      link.addEventListener("focus", () => movePill(link));
+      link.addEventListener("blur", restorePill);
+    }
+
+    nav?.addEventListener("pointerleave", restorePill);
+    window.addEventListener("resize", restorePill);
+
+    // The section in view is the last one whose top has passed the upper third.
+    const targets = links
+      .map((link) => ({ link, section: document.querySelector<HTMLElement>(link.hash) }))
+      .filter((target): target is { link: HTMLAnchorElement; section: HTMLElement } =>
+        Boolean(target.section)
+      );
+
+    let spyQueued = false;
+
+    const spy = () => {
+      spyQueued = false;
+      const line = window.innerHeight * 0.35;
+      let match: HTMLAnchorElement | undefined;
+
+      for (const { link, section } of targets) {
+        const box = section.getBoundingClientRect();
+
+        if (box.top <= line && box.bottom > line) {
+          match = link;
+        }
+      }
+
+      if (match !== current) {
+        setCurrent(match);
+      }
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!spyQueued) {
+          spyQueued = true;
+          requestAnimationFrame(spy);
+        }
+      },
+      { passive: true }
+    );
+
+    spy();
+
+    // The menu on small screens.
+    const button = header.querySelector<HTMLButtonElement>("[data-menu-button]");
+    const menu = header.querySelector<HTMLElement>("[data-menu]");
+    const backdrop = header.querySelector<HTMLElement>("[data-menu-backdrop]");
+
+    const setMenu = (open: boolean, returnFocus = false) => {
+      header.classList.toggle("is-open", open);
+      button?.setAttribute("aria-expanded", String(open));
+      menu?.toggleAttribute("inert", !open);
+      document.documentElement.classList.toggle("menu-locked", open);
+
+      if (open) {
+        menu?.querySelector<HTMLAnchorElement>("a")?.focus({ preventScroll: true });
+      } else if (returnFocus) {
+        button?.focus({ preventScroll: true });
+      }
+    };
+
+    button?.addEventListener("click", () => setMenu(!header.classList.contains("is-open")));
+    backdrop?.addEventListener("click", () => setMenu(false));
+
+    for (const link of menu?.querySelectorAll("a") ?? []) {
+      link.addEventListener("click", () => setMenu(false));
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && header.classList.contains("is-open")) {
+        setMenu(false, true);
+      }
+    });
+
+    // Leaving the small layout closes it, so it cannot stay open out of sight.
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", (event) => {
+      if (event.matches) {
+        setMenu(false);
+      }
+    });
+  }
+</script>

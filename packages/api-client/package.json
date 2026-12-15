@@ -1,0 +1,27 @@
+{
+  "name": "@roadvant/api-client",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generated API client for Roadvant",
+  "keywords": [],
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "generate:client": "openapi-ts",
+    "build": "pnpm generate:client",
+    "dev": "node watcher.js",
+    "check-types": "tsgo --noEmit"
+  },
+  "devDependencies": {
+    "@hey-api/openapi-ts": "0.99.0",
+    "@roadvant/config": "workspace:*",
+    "@types/node": "^26.1.1",
+    "@typescript/native-preview": "catalog:",
+    "chokidar": "^5.0.0"
+  }
+}

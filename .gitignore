@@ -1,0 +1,56 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Local env files
+.env*
+!.env.template
+*.key
+*.p12
+*.jks
+*.keystore
+
+# Testing
+coverage
+
+# Turbo
+.turbo
+
+# Vercel
+.vercel
+
+# Build Outputs
+.next/
+out/
+build
+dist
+
+# TypeScript incremental build cache (regenerated locally; never commit)
+*.tsbuildinfo
+
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Misc
+.DS_Store
+*.pem
+
+.pnpm-store/**
+
+.agents
+
+# Private working material
+/docs/business
+/docs/superpowers
+/.claude/plan-drafts
+/docs/app-store-privacy-answers.md
+/docs/engineering/infrastructure.md
+/docs/engineering/2026-10-29-audit-decisions.md
+/docs/design/mobile-ux-critique.md
+/.claude/skills/

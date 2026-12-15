@@ -1,0 +1,73 @@
+---
+import ClosingCta from "../components/closing-cta.astro";
+import Facts from "../components/facts.astro";
+import Faq from "../components/faq.astro";
+import Features from "../components/features.astro";
+import Footer from "../components/footer.astro";
+import Header from "../components/header.astro";
+import Hero from "../components/hero.astro";
+import Pricing from "../components/pricing.astro";
+import Steps from "../components/steps.astro";
+import Base from "../layouts/base.astro";
+---
+
+<Base
+  title="Roadvant: run your trucking business in one place"
+  description="Dispatch, live tracking, a driver app and the margin on every load, for small and mid-sized carriers."
+>
+  <Header />
+  <main id="main" tabindex="-1">
+    <Hero />
+    <Facts />
+    <Steps />
+    <Features />
+    <Pricing />
+    <Faq />
+    <ClosingCta />
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  // Sections arrive once, when they scroll into view.
+  const revealed = document.querySelectorAll<HTMLElement>("[data-reveal]");
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+    );
+
+    for (const element of revealed) {
+      observer.observe(element);
+    }
+  } else {
+    for (const element of revealed) {
+      element.classList.add("is-in");
+    }
+  }
+
+  // Feature cards: move the glow under the pointer. Transform only, set on the
+  // glow itself so nothing else in the card restyles.
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    for (const card of document.querySelectorAll<HTMLElement>(".spot")) {
+      const glow = card.querySelector<HTMLElement>(".spot-glow");
+
+      if (!glow) {
+        continue;
+      }
+
+      card.addEventListener("pointermove", (event) => {
+        const box = card.getBoundingClientRect();
+        glow.style.transform = `translate(${event.clientX - box.left}px, ${event.clientY - box.top}px)`;
+      });
+    }
+  }
+</script>

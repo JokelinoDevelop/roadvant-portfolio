@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roadvant brand assets</title>
+    <style>
+      :root {
+        --bg: #f2f3f5;
+        --surface: #ffffff;
+        --raised: #f7f8fa;
+        --border: #e4e6ea;
+        --fg: #0b0c0e;
+        --muted: #5e6470;
+        --accent: #3d4eea;
+        --night-bg: #0c0d10;
+        --night-surface: #16181c;
+        --night-border: #2a2d33;
+        --night-muted: #9aa0ab;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 48px 16px 96px;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          14px/1.5 Geist,
+          -apple-system,
+          "Helvetica Neue",
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 8px;
+      }
+      header img {
+        height: 28px;
+      }
+      .lede {
+        color: var(--muted);
+        margin: 0 0 32px;
+        max-width: 640px;
+      }
+      h2 {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin: 56px 0 6px;
+      }
+      h2 + p {
+        margin: 0 0 16px;
+        color: var(--muted);
+        max-width: 720px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 12px;
+      }
+      .grid.wide {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      }
+      .grid.two {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+      }
+      figure {
+        margin: 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        min-width: 0;
+      }
+      figure.night {
+        background: var(--night-surface);
+        border-color: var(--night-border);
+      }
+      figure.page {
+        background: var(--bg);
+      }
+      figure.night.page {
+        background: var(--night-bg);
+      }
+      figure.map {
+        background: #e7e9ed;
+      }
+      figure.night.map {
+        background: #15171b;
+      }
+      .art {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        padding: 24px;
+        min-height: 160px;
+      }
+      .art img {
+        max-width: 100%;
+        max-height: 240px;
+      }
+      .art.sizes {
+        align-items: flex-end;
+        flex-wrap: wrap;
+      }
+      .art.sizes img {
+        max-height: none;
+      }
+      figcaption {
+        padding: 8px 12px;
+        font:
+          12px/1.4 ui-monospace,
+          "SF Mono",
+          monospace;
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+        overflow-wrap: anywhere;
+      }
+      figcaption a {
+        color: inherit;
+      }
+      figure.night figcaption {
+        color: var(--night-muted);
+        border-color: var(--night-border);
+      }
+      .rules {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 12px;
+      }
+      .rule {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .rule b {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
+      .rule span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .why {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px 20px;
+        margin-top: 12px;
+      }
+      .why ol {
+        margin: 0;
+        padding-left: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><img src="logo/roadvant-lockup.svg" alt="Roadvant" /></header>
+      <p class="lede">
+        Sources in <code>brand/</code>, generated from
+        <code>brand/tools/</code>. PNG exports in <code>brand/exports/</code>.
+        Every asset ships light and <code>-dark</code>.
+      </p>
+
+      <h2>System rules</h2>
+      <p>The short version of the rules in <code>README.md</code>.</p>
+      <div class="rules">
+        <div class="rule">
+          <b>24 grid</b
+          ><span
+            >20px live area, keylines: circle Ø20, square 18, portrait 16×20,
+            landscape 20×16. Illustrations on a 4px grid at native size.</span
+          >
+        </div>
+        <div class="rule">
+          <b>Strokes 2 / 1.5</b
+          ><span
+            >Primary 2px for the focal object's outline, secondary 1.5px for
+            supporting lines. Same pixel values at every size.</span
+          >
+        </div>
+        <div class="rule">
+          <b>Radii 2 / 4 / 8</b
+          ><span
+            >Details, objects, containers. Squared, perpendicular terminals
+            throughout.</span
+          >
+        </div>
+        <div class="rule">
+          <b>Light from top-left</b
+          ><span
+            >Soft directional shading only: a 2-stop surface gradient plus a
+            cast shadow down-right. No halos and no ground ellipses.</span
+          >
+        </div>
+        <div class="rule">
+          <b>3 tones + 1 accent</b
+          ><span
+            >Paper, line and ink, with one accent: brand blue, or one status
+            colour when the state is semantic.</span
+          >
+        </div>
+        <div class="rule">
+          <b>One focal element</b
+          ><span
+            >Ink for the subject, line tone for support, generous negative
+            space. On maps the blue dot always means destination.</span
+          >
+        </div>
+      </div>
+
+      <h2>Logo: four directions</h2>
+      <p>
+        Each direction at 180, 64, 32 and 16px, light and dark. Lanes switches
+        to its heavier small master at 32px and below.
+      </p>
+      <div class="two grid" id="explorations"></div>
+      <div class="why">
+        <b>Shipped: "Lanes".</b>
+        <ol>
+          <li>
+            It reads as a road before it reads as a letter: two lanes take a
+            bend together and draw a lowercase r.
+          </li>
+          <li>
+            Both lanes are still separate at 16px. Slash's counter and
+            Waypoint's stop close up sooner.
+          </li>
+          <li>
+            It works in one flat colour, so the blue is a choice and never
+            needed to tell the lanes apart.
+          </li>
+        </ol>
+      </div>
+
+      <h2>Logo</h2>
+      <p>
+        The wordmark is Geist SemiBold, customised: tracking −10, kerning tuned
+        by eye, a spurless "a" with a squared foot, and perpendicular terminals
+        on r and t. The mark stands 1.2 ascenders tall, centred on the ascender.
+        32px and below use the heavier <code>small</code> master.
+      </p>
+      <div class="wide grid" id="logo"></div>
+
+      <h2>App icons</h2>
+      <div class="grid" id="icons"></div>
+
+      <h2>Map markers</h2>
+      <p>
+        One family: a 2px rim, the same cast shadow, ink bodies on light maps
+        and paper bodies on dark maps. Shown at 2x and at 1x (28px for the
+        truck).
+      </p>
+      <div class="grid" id="markers"></div>
+
+      <h2>Onboarding</h2>
+      <p>
+        The map tile is a backdrop: the app overlays origin (54,124),
+        destination (214,62), a status chip on top and a card at the bottom, so
+        those zones stay calm.
+      </p>
+      <div class="wide grid" id="onboarding"></div>
+
+      <h2>Empty states</h2>
+      <div class="grid" id="empty"></div>
+
+      <h2>Social</h2>
+      <div class="two grid" id="social"></div>
+    </main>
+    <script>
+      const fig = (inner, caption, tone = "") =>
+        `<figure class="${tone}"><div class="art">${inner}</div><figcaption>${caption}</figcaption></figure>`;
+      const img = (src, attrs = "") => `<img src="${src}" alt="" ${attrs}>`;
+      const fill = (id, html) => {
+        document.getElementById(id).innerHTML = html;
+      };
+
+      const sizes = (src, smallSrc, tone) => {
+        const imgs = [180, 64, 32, 16]
+          .map((s) =>
+            img(
+              s <= 32 && smallSrc ? smallSrc : src,
+              `width="${s}" height="${s}"`
+            )
+          )
+          .join("");
+        return `<figure class="${tone}"><div class="art sizes">${imgs}</div><figcaption>${src}</figcaption></figure>`;
+      };
+      fill(
+        "explorations",
+        ["lanes", "slash", "waypoint", "forward"]
+          .flatMap((k) => {
+            const small = (dark) =>
+              k === "lanes" ? `logo/roadvant-symbol-small${dark}.svg` : null;
+            return [
+              sizes(`logo/explorations/direction-${k}.svg`, small(""), ""),
+              sizes(
+                `logo/explorations/direction-${k}-dark.svg`,
+                small("-dark"),
+                "night"
+              ),
+            ];
+          })
+          .join("")
+      );
+
+      fill(
+        "logo",
+        [
+          fig(
+            img("logo/roadvant-lockup.svg", 'style="height:48px"'),
+            "logo/roadvant-lockup.svg"
+          ),
+          fig(
+            img("logo/roadvant-lockup-dark.svg", 'style="height:48px"'),
+            "logo/roadvant-lockup-dark.svg",
+            "night"
+          ),
+          fig(
+            img("logo/roadvant-wordmark.svg", 'style="height:40px"'),
+            "logo/roadvant-wordmark.svg"
+          ),
+          fig(
+            img("logo/roadvant-wordmark-dark.svg", 'style="height:40px"'),
+            "logo/roadvant-wordmark-dark.svg",
+            "night"
+          ),
+          fig(
+            ["logo/roadvant-tile.svg", "logo/roadvant-tile-dark.svg"]
+              .map((s) => img(s, 'width="96"'))
+              .join(""),
+            "logo/roadvant-tile(-dark).svg",
+            "page"
+          ),
+          fig(
+            img("logo/roadvant-tile.svg", 'width="96"') +
+              img("logo/roadvant-tile-dark.svg", 'width="96"'),
+            "tiles on night",
+            "night page"
+          ),
+        ].join("")
+      );
+
+      fill(
+        "icons",
+        [
+          ["icons/ios-icon.svg", ""],
+          ["icons/ios-icon-dark.svg", "night page"],
+          ["icons/ios-icon-tinted.svg", "night page"],
+          ["icons/android-icon-foreground.svg", "night"],
+          ["icons/android-icon-monochrome.svg", "night"],
+          ["icons/splash-icon.svg", ""],
+          ["icons/splash-icon-dark.svg", "night page"],
+          ["icons/web-maskable.svg", ""],
+          ["icons/favicon.svg", ""],
+        ]
+          .map(([s, t]) => fig(img(s, 'width="128"'), s, t))
+          .join("")
+      );
+
+      fill(
+        "markers",
+        ["truck", "truck-live", "origin", "stop", "destination"]
+          .flatMap((m) => {
+            const one = m.startsWith("truck")
+              ? 28
+              : m === "destination"
+                ? 20
+                : 16;
+            return ["", "-dark"].map((d) =>
+              fig(
+                img(`markers/marker-${m}${d}.svg`, `width="${one * 2}"`) +
+                  img(`markers/marker-${m}${d}.svg`, `width="${one}"`),
+                `markers/marker-${m}${d}.svg`,
+                d ? "night map" : "map"
+              )
+            );
+          })
+          .join("")
+      );
+
+      fill(
+        "onboarding",
+        ["map-tile", "bol", "bol-captured"]
+          .flatMap((n) => [
+            fig(img(`onboarding/${n}.svg`), `onboarding/${n}.svg`, "page"),
+            fig(
+              img(`onboarding/${n}-dark.svg`),
+              `onboarding/${n}-dark.svg`,
+              "night page"
+            ),
+          ])
+          .join("")
+      );
+
+      const empties = [
+        "no-requests",
+        "all-on-track",
+        "no-results",
+        "offline",
+        "link-expired",
+        "session-error",
+      ];
+      fill(
+        "empty",
+        empties
+          .flatMap((n) => [
+            fig(
+              img(`empty-states/${n}.svg`, 'width="160"'),
+              `empty-states/${n}.svg`,
+              "page"
+            ),
+            fig(
+              img(`empty-states/${n}-dark.svg`, 'width="160"'),
+              `empty-states/${n}-dark.svg`,
+              "night page"
+            ),
+          ])
+          .join("")
+      );
+
+      fill(
+        "social",
+        [
+          fig(
+            img("social/og-image-dark.svg"),
+            "social/og-image-dark.svg (exported)",
+            "night"
+          ),
+          fig(img("social/og-image.svg"), "social/og-image.svg"),
+        ].join("")
+      );
+    </script>
+  </body>
+</html>

@@ -1,0 +1,178 @@
+---
+import { Image } from "astro:assets";
+import board from "../assets/screens/dispatch-board.png";
+import boardMain from "../assets/screens/dispatch-board-main.png";
+import { appLinks } from "../links";
+import Arrow from "./arrow.astro";
+import WindowBar from "./window-bar.astro";
+
+const headline = [
+  { delay: 0, text: "Every" },
+  { delay: 60, text: "load," },
+  { delay: 115, text: "in" },
+  { delay: 165, text: "view." },
+];
+
+const headlineMuted = [
+  { delay: 260, text: "From" },
+  { delay: 310, text: "booked" },
+  { delay: 355, text: "to" },
+  { delay: 395, text: "delivered." },
+];
+
+// [cx, cy, r, slow]
+const stars: [number, number, number, boolean][] = [
+  [96, 34, 1.4, false],
+  [188, 18, 1, true],
+  [304, 44, 1.2, true],
+  [412, 16, 1, false],
+  [520, 30, 1.5, false],
+  [640, 14, 1, true],
+  [742, 38, 1.2, false],
+  [860, 20, 1.4, true],
+  [968, 42, 1, false],
+  [1060, 18, 1.3, true],
+  [1128, 50, 1, false],
+  [28, 120, 1, true],
+  [1150, 150, 1.1, false],
+];
+---
+
+<section>
+  <div
+    class="container-page flex flex-wrap items-end justify-between gap-8 pt-10 pb-10 md:pt-16 md:pb-12"
+  >
+    <div class="flex max-w-[720px] flex-col gap-5">
+      <h1 class="display text-[clamp(40px,4.6vw,64px)]">
+        {
+          headline.map((word) => (
+            <>
+              <span class="word" style={`--delay:${word.delay}ms`}>
+                {word.text}
+              </span>{" "}
+            </>
+          ))
+        }
+        <br />
+        <span class="text-faint">
+          {
+            headlineMuted.map((word) => (
+              <>
+                <span class="word" style={`--delay:${word.delay}ms`}>
+                  {word.text}
+                </span>{" "}
+              </>
+            ))
+          }
+        </span>
+      </h1>
+      <p
+        class="rise max-w-[500px] text-[18px] leading-[1.55] text-pretty text-ink-soft"
+        style="--delay:70ms"
+      >
+        Dispatch, live tracking, a driver app and the margin on every load, in one place. For small
+        and mid-sized carriers.
+      </p>
+    </div>
+    <div class="rise flex flex-col gap-3 pb-1.5 lg:items-end" style="--delay:130ms">
+      <div class="flex flex-wrap items-center gap-5">
+        <a class="link flex h-11 items-center text-[15.5px] font-medium" href="#how-it-works">
+          See how it works
+        </a>
+        <a data-hero-cta class="btn btn-ink h-[50px] px-6 text-[16px]" href={appLinks.register}>
+          Start free
+          <Arrow />
+        </a>
+      </div>
+      <span class="text-[13.5px] text-muted">Free during early access. No card needed.</span>
+    </div>
+  </div>
+
+  <div class="container-page pb-14 md:pb-20 xl:pb-24">
+    <div class="relative">
+      <div
+        aria-hidden="true"
+        class="sky sky-in absolute inset-x-0 top-0 bottom-8 overflow-hidden rounded-[28px] md:bottom-14"
+      >
+        <div
+          class="sky-glow absolute top-[61%] left-1/2 h-[190px] w-[760px] rounded-full bg-[#ffd9a8] opacity-70 blur-[60px]"
+        >
+        </div>
+        <span class="shoot"></span>
+        <svg
+          class="absolute inset-0 h-full w-full"
+          viewBox="0 0 1176 620"
+          preserveAspectRatio="xMidYMin slice"
+        >
+          <g fill="#ffffff">
+            {
+              stars.map(([cx, cy, r, slow]) => (
+                <circle class={slow ? "twinkle-slow" : "twinkle"} cx={cx} cy={cy} r={r} />
+              ))
+            }
+          </g>
+        </svg>
+      </div>
+
+      <div class="tilt-stage relative px-3 pt-12 sm:px-8 md:px-14 md:pt-[72px] xl:px-[84px]">
+        <div data-tilt class="tilt">
+          <div
+            class="card-in window mx-auto max-w-[1080px] overflow-hidden rounded-[18px] bg-[#f6f5f1]"
+            style="--delay:320ms"
+          >
+            <WindowBar label="Dispatch board" />
+            <Image
+              src={board}
+              alt="The Roadvant dispatch board: today's pickups and drops, loads that need attention, every active load with its driver and next stop, and a live map of the trucks."
+              widths={[900, 1280, 1800, 2160]}
+              sizes="(min-width: 1240px) 1080px, 92vw"
+              loading="eager"
+              fetchpriority="high"
+              class="hidden h-auto w-full sm:block"
+            />
+            <div class="h-[400px] overflow-hidden sm:hidden">
+              <Image
+                src={boardMain}
+                alt="The Roadvant dispatch board: today's pickups and drops, and the loads that need attention."
+                widths={[640, 1280]}
+                sizes="640px"
+                loading="eager"
+                class="h-auto w-[640px] max-w-none"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // The product window starts leaning back and stands up as the page scrolls.
+  const tilt = document.querySelector<HTMLElement>("[data-tilt]");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (tilt && !still && window.matchMedia("(min-width: 768px)").matches) {
+    const DISTANCE = 340;
+    let queued = false;
+
+    const update = () => {
+      queued = false;
+      const progress = Math.min(1, Math.max(0, window.scrollY / DISTANCE));
+      tilt.style.setProperty("--tilt", String(1 - (1 - (1 - progress) ** 3)));
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+
+    update();
+  }
+</script>

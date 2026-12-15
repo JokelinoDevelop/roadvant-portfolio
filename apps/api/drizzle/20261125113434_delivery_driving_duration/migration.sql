@@ -1,0 +1,1 @@
+ALTER TABLE "deliveries" ADD COLUMN "driving_duration_seconds" integer;

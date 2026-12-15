@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs><linearGradient id="rv-favicon" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4759f0"/><stop offset="1" stop-color="#3443dc"/></linearGradient></defs>
+  <rect width="100" height="100" rx="22" fill="url(#rv-favicon)"/>
+  <path d="M27.67 80.67V54.67A34 34 0 0 1 61.67 20.67H74.33V33.33H61.67A21.33 21.33 0 0 0 40.33 54.67V80.67Z" fill="#ffffff"/>
+  <path d="M48.67 80.67V54.67A13 13 0 0 1 61.67 41.67H74.33V54.33H61.67A0.33 0.33 0 0 0 61.33 54.67V80.67Z" fill="#ffffff"/>
+</svg>

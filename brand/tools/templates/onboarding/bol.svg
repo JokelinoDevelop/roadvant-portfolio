@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 160" fill="none">
+  <defs>
+    <linearGradient id="rv-bol-paper" x1="94" y1="16" x2="194" y2="145" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{surface}"/><stop offset="1" stop-color="{raised}"/></linearGradient>
+  </defs>
+  <rect x="98" y="15" width="100" height="129" rx="4" transform="rotate(5 148 80)" fill="{raised}" stroke="{border}"/>
+  <rect x="95" y="17.5" width="100" height="129" rx="4" fill="{shadow}" fill-opacity=".035"/>
+  <rect x="96" y="19.5" width="100" height="129" rx="4" fill="{shadow}" fill-opacity=".035"/>
+  <rect x="94" y="16" width="100" height="129" rx="4" fill="url(#rv-bol-paper)" stroke="{border}"/>
+  <rect x="104" y="26" width="40" height="4" rx="2" fill="{fg}"/>
+  <rect x="104" y="34" width="24" height="3" rx="1.5" fill="{fg}" fill-opacity=".16"/>
+  <path d="M166.5 25v12m2-12v12m2.5-12v12m3-12v12m2-12v12m3.5-12v12m2-12v12" stroke="{fg}"/>
+  <path d="M168.5 25v12m8-12v12" stroke="{fg}" stroke-width="1.5"/>
+  <path d="M104 45.5h80" stroke="{border}"/>
+  <rect x="104" y="52" width="14" height="2" rx="1" fill="{fg}" fill-opacity=".16"/>
+  <rect x="104" y="58" width="30" height="3" rx="1.5" fill="{fg}" fill-opacity=".16"/>
+  <rect x="104" y="64" width="21" height="3" rx="1.5" fill="{fg}" fill-opacity=".16"/>
+  <circle cx="150" cy="53" r="2" fill="{accent}"/>
+  <rect x="154" y="52" width="14" height="2" rx="1" fill="{fg}" fill-opacity=".16"/>
+  <rect x="150" y="58" width="30" height="3" rx="1.5" fill="{fg}" fill-opacity=".16"/>
+  <rect x="150" y="64" width="18" height="3" rx="1.5" fill="{fg}" fill-opacity=".16"/>
+  <rect x="104.5" y="76.5" width="79" height="34" rx="2" stroke="{border}"/>
+  <path d="M105 82.5h78" stroke="{border}" stroke-width="6"/>
+  <path d="M105 94h78M105 102.5h78M152.5 85.5v24.5" stroke="{border}"/>
+  <path d="M106 131c3.5-6.5 6-8.5 7.3-6.1s-1.3 6.6 1.4 4.8 4.3-7.4 6.5-5.4-.4 6.5 2.4 5.6c2.6-.9 4.6-3.6 7.4-2.9" stroke="{fg}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 135.5h40" stroke="{border}"/>
+  <rect x="162" y="132" width="22" height="3" rx="1.5" fill="{fg}" fill-opacity=".16"/>
+</svg>

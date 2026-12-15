@@ -1,0 +1,1 @@
+ALTER TABLE "organizations" ADD COLUMN "approach_emails_enabled" boolean DEFAULT false NOT NULL;

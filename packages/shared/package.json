@@ -1,0 +1,71 @@
+{
+  "name": "@roadvant/shared",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Shared package containing files shared between other packages in the Roadvant repository.",
+  "keywords": [],
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./users": {
+      "default": "./src/users/index.ts"
+    },
+    "./organization-permissions": {
+      "default": "./src/organization-permissions.ts"
+    },
+    "./stop-limits": {
+      "default": "./src/common/stop-limits.ts"
+    },
+    "./geo-distance": {
+      "default": "./src/common/geo-distance.ts"
+    },
+    "./proof-of-delivery": {
+      "default": "./src/proof-of-delivery.ts"
+    },
+    "./accessorials": {
+      "default": "./src/accessorials.ts"
+    },
+    "./delivery-documents": {
+      "default": "./src/delivery-documents.ts"
+    },
+    "./delivery-messages": {
+      "default": "./src/delivery-messages.ts"
+    },
+    "./check-ins": {
+      "default": "./src/check-ins.ts"
+    },
+    "./carriers": {
+      "default": "./src/carriers.ts"
+    },
+    "./profile-pictures": {
+      "default": "./src/profile-pictures.ts"
+    },
+    "./notifications": {
+      "default": "./src/notifications.ts"
+    },
+    "./notification-copy": {
+      "default": "./src/notification-copy.ts"
+    },
+    "./legal-documents": {
+      "default": "./src/legal-documents.ts"
+    },
+    "./geofence": {
+      "default": "./src/geofence/geofence-shape.ts"
+    },
+    "./teams": {
+      "default": "./src/teams.ts"
+    }
+  },
+  "dependencies": {
+    "better-auth": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@roadvant/config": "workspace:*",
+    "@types/node": "^26.1.1",
+    "@typescript/native-preview": "catalog:"
+  }
+}

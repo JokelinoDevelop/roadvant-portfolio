@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <defs>
+    <radialGradient id="rv-dark-stop-shadow"><stop offset=".55" stop-color="#08090b" stop-opacity=".2"/><stop offset="1" stop-color="#08090b" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="16.5" cy="17" r="10" fill="url(#rv-dark-stop-shadow)"/>
+  <circle cx="16" cy="16" r="7" fill="#16181c"/>
+  <circle cx="16" cy="16" r="5" fill="#9aa0ab"/>
+</svg>

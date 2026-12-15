@@ -1,0 +1,108 @@
+---
+const questions = [
+  {
+    answer:
+      "No. Drivers install the Roadvant app on the phone they already carry, on iPhone or Android. There is no ELD, tablet or tracker to buy.",
+    question: "Do my drivers need any hardware?",
+  },
+  {
+    answer:
+      "Only while a load is active. Tracking starts when the driver starts the load and stops when it is delivered.",
+    question: "Is a driver tracked when they are off a load?",
+  },
+  {
+    answer:
+      "Yes. Every load has a tracking link you can share. Your customer opens it in a browser and sees the truck and the ETA, with no account.",
+    question: "Can my customers see where their load is?",
+  },
+  {
+    answer:
+      "Both. A load is either brokered to a carrier or run by a driver on your own roster, and both kinds sit on the same board.",
+    question: "Does it work for my own trucks and for carriers I broker to?",
+  },
+  {
+    answer:
+      "You decide. Each person gets a role. Dispatchers work loads without seeing carrier pay or margin.",
+    question: "Who on my team can see rates and margin?",
+  },
+  {
+    answer:
+      "Nothing during early access, and you do not enter a card to start. Paid plans come later.",
+    question: "What does it cost?",
+  },
+];
+---
+
+<section id="faq" class="container-page flex flex-wrap items-start gap-12 pb-24 md:pb-[136px]">
+  <div data-reveal="blur" class="flex max-w-[420px] flex-[1_1_280px] flex-col gap-3.5">
+    <div class="eyebrow">Questions</div>
+    <h2 class="display text-[clamp(30px,2.9vw,40px)] leading-[1.08] tracking-[-0.04em]">
+      Before you<br />
+      <span class="text-faint">start.</span>
+    </h2>
+  </div>
+  <div class="min-w-0 flex-[999_1_420px] border-t border-line">
+    {
+      questions.map((item, index) => (
+        <div
+          data-reveal
+          data-faq
+          style={`--delay:${index * 60}ms`}
+          class:list={["faq border-b border-line", index === 0 && "is-open"]}
+        >
+          <h3>
+            <button
+              type="button"
+              id={`faq-q-${index}`}
+              aria-expanded={index === 0 ? "true" : "false"}
+              aria-controls={`faq-a-${index}`}
+              class="faq-q flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-6 py-4 text-left text-[16.5px] font-medium tracking-[-0.015em]"
+            >
+              {item.question}
+              <span aria-hidden="true" class="faq-icon">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 18 18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                >
+                  <path d="M3.5 9h11" />
+                  <path class="faq-icon-bar" d="M9 3.5v11" />
+                </svg>
+              </span>
+            </button>
+          </h3>
+          <div id={`faq-a-${index}`} role="region" aria-labelledby={`faq-q-${index}`} class="faq-a">
+            <div class="overflow-hidden">
+              <p class="max-w-[620px] pb-5 text-[15px] leading-[1.6] text-pretty text-muted">
+                {item.answer}
+              </p>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  // One answer open at a time; the height animates in CSS (see global.css).
+  const items = [...document.querySelectorAll<HTMLElement>("[data-faq]")];
+
+  for (const item of items) {
+    const button = item.querySelector<HTMLButtonElement>("button");
+
+    button?.addEventListener("click", () => {
+      const open = !item.classList.contains("is-open");
+
+      for (const other of items) {
+        const isOpen = other === item && open;
+        other.classList.toggle("is-open", isOpen);
+        other.querySelector("button")?.setAttribute("aria-expanded", String(isOpen));
+      }
+    });
+  }
+</script>

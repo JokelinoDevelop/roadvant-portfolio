@@ -1,0 +1,129 @@
+---
+import { Image } from "astro:assets";
+import driverNextStop from "../assets/screens/driver-next-stop.png";
+import loadsTable from "../assets/screens/loads-table.png";
+import marginByCustomer from "../assets/screens/margin-by-customer.png";
+import marginKpisPhone from "../assets/screens/margin-kpis-phone.png";
+import trackingLink from "../assets/screens/tracking-link.png";
+import trackingLinkPhone from "../assets/screens/tracking-link-phone.png";
+import Phone from "./phone.astro";
+---
+
+<section id="features" class="container-page flex flex-col gap-11 pb-24 md:pb-[136px]">
+  <div data-reveal="blur" class="flex flex-col gap-3.5">
+    <div class="eyebrow">What's inside</div>
+    <h2 class="display text-[clamp(30px,2.9vw,40px)] leading-[1.08] tracking-[-0.04em]">
+      Four tools you already juggle,<br />
+      <span class="text-faint">now one.</span>
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:grid-rows-[auto_auto]">
+    <article
+      data-reveal
+      class="spot flex flex-col gap-2 rounded-3xl bg-surface p-6 md:p-8 lg:col-span-8"
+    >
+      <div class="spot-glow"></div>
+      <h3 class="text-[21px] font-medium tracking-[-0.03em]">Loads and dispatch</h3>
+      <p class="max-w-[400px] text-[15px] leading-[1.55] text-muted">
+        Every load on one board, with the driver, the stage and what needs attention.
+      </p>
+      <div class="min-h-6 flex-1"></div>
+      <div
+        class="spot-visual card-shadow -mb-10 h-[300px] overflow-hidden rounded-t-2xl bg-white md:h-[330px]"
+      >
+        <Image
+          src={loadsTable}
+          alt="The loads table: loads that need attention first, then the ones on track, each with its lane, progress, next stop and driver."
+          widths={[734, 1100, 1468]}
+          sizes="734px"
+          class="h-auto w-[620px] max-w-none lg:w-full"
+        />
+      </div>
+    </article>
+
+    <article
+      data-reveal
+      style="--delay:90ms"
+      class="spot flex min-h-[520px] flex-col gap-2 rounded-3xl bg-surface p-6 md:p-8 lg:col-span-4 lg:row-span-2"
+    >
+      <div class="spot-glow"></div>
+      <h3 class="text-[21px] font-medium tracking-[-0.03em]">Driver app</h3>
+      <p class="max-w-[400px] text-[15px] leading-[1.55] text-muted">
+        The next stop and one button. Proof of delivery by photo and signature.
+      </p>
+      <div class="min-h-8 flex-1"></div>
+      <Phone
+        src={driverNextStop}
+        alt="The driver app on a load: the map, the next stop with its address and window, a navigate button and a slide to confirm arrival."
+        class="spot-visual mx-auto -mb-20 w-[270px] max-w-full lg:w-[312px]"
+      />
+    </article>
+
+    <article
+      data-reveal
+      class="spot flex flex-col gap-2 rounded-3xl bg-surface p-6 md:p-8 lg:col-span-8"
+    >
+      <div class="spot-glow"></div>
+      <h3 class="text-[21px] font-medium tracking-[-0.03em]">Margin on every load</h3>
+      <p class="max-w-[420px] text-[15px] leading-[1.55] text-muted">
+        Know which customers and lanes pay, and which only keep the trucks busy.
+      </p>
+      <div class="min-h-6 flex-1"></div>
+      <div
+        class="spot-visual card-shadow -mb-10 h-[280px] overflow-hidden rounded-t-2xl bg-white md:h-[300px]"
+      >
+        <Image
+          src={marginByCustomer}
+          alt="Analytics by customer: loads, on-time rate, detention and margin for each customer over the last thirty days."
+          widths={[745, 1120, 1490]}
+          sizes="745px"
+          class="hidden h-auto w-full sm:block"
+        />
+        <Image
+          src={marginKpisPhone}
+          alt="Analytics on a phone: drop-off on time, revenue, carrier cost and margin for the last thirty days."
+          widths={[376, 752]}
+          sizes="376px"
+          class="h-auto w-full sm:hidden"
+        />
+      </div>
+    </article>
+
+    <article
+      data-reveal
+      class="spot flex flex-col gap-8 rounded-3xl bg-navy p-6 text-white md:p-8 lg:col-span-12 lg:h-[392px] lg:flex-row lg:gap-10"
+    >
+      <div class="spot-glow spot-glow-dark"></div>
+      <div class="relative flex flex-col gap-2 lg:w-[280px] lg:shrink-0">
+        <h3 class="text-[21px] font-medium tracking-[-0.03em]">Live tracking</h3>
+        <p class="max-w-[360px] text-[15px] leading-[1.55] text-map-muted">
+          On time, at risk or late, before your customer calls to ask. Share a tracking link and
+          they stop calling.
+        </p>
+        <div class="mt-4 flex items-center gap-2.5 text-[13px] text-map-muted">
+          <span class="live-dot size-[7px] rounded-full bg-map-on-time"></span>
+          What your customer sees, with no login
+        </div>
+      </div>
+      <div class="spot-visual relative min-w-0 flex-1">
+        <div
+          class="hidden overflow-hidden rounded-2xl shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_30px_60px_-24px_rgb(0_0_0/0.7)] lg:mt-3 lg:mr-[170px] lg:block"
+        >
+          <Image
+            src={trackingLink}
+            alt="The tracking page a customer opens from the link: the truck on the route from Atlanta to Joliet and when the delivery window opens."
+            widths={[760, 1080, 1620, 2160]}
+            sizes="(min-width: 1240px) 700px, 60vw"
+            class="h-auto w-full"
+          />
+        </div>
+        <Phone
+          src={trackingLinkPhone}
+          alt="The same tracking page on a phone: the live map, the route and the delivery window."
+          class="mx-auto -mb-[230px] w-[250px] max-w-full lg:absolute lg:top-0 lg:right-1 lg:mb-0 lg:w-[230px]"
+        />
+      </div>
+    </article>
+  </div>
+</section>

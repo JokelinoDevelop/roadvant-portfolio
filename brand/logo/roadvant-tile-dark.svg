@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Roadvant">
+  <defs><linearGradient id="rv-roadvant-tile-dark" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#182246"/><stop offset="1" stop-color="#0e1530"/></linearGradient></defs>
+  <rect width="100" height="100" rx="23" fill="url(#rv-roadvant-tile-dark)"/>
+  <path d="M30.95 77.6V52.4A28.8 28.8 0 0 1 59.75 23.6H70.85V33.5H59.75A18.9 18.9 0 0 0 40.85 52.4V77.6Z" fill="#ffffff"/>
+  <path d="M47.15 77.6V52.4A12.6 12.6 0 0 1 59.75 39.8H70.85V49.7H59.75A2.7 2.7 0 0 0 57.05 52.4V77.6Z" fill="#8094ff"/>
+</svg>

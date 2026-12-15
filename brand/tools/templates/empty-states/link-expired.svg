@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none">
+  <defs><linearGradient id="rv-le" x1="22" y1="50" x2="138" y2="82" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{surface}"/><stop offset="1" stop-color="{raised}"/></linearGradient></defs>
+  <g fill="{shadow}" fill-opacity=".035"><rect x="22" y="50" width="116" height="32" rx="16" transform="translate(1 1.5)"/><rect x="22" y="50" width="116" height="32" rx="16" transform="translate(2 3.5)"/></g>
+  <rect x="22.75" y="50.75" width="114.5" height="30.5" rx="15.25" fill="url(#rv-le)" stroke="{border}" stroke-width="1.5"/>
+  <g transform="translate(32 57) scale(.75)" stroke="{fg}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></g>
+  <g fill="{border}"><rect x="58" y="63" width="34" height="6" rx="3"/><rect x="96" y="63" width="14" height="6" rx="3"/></g>
+  <circle cx="128" cy="50" r="13.5" fill="{rim}"/>
+  <circle cx="128" cy="50" r="11" fill="{warning}"/>
+  <path d="M128 44.2V50l3.8 2.4" stroke="{onStatus}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
