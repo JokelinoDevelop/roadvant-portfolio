@@ -125,7 +125,7 @@ Every test must protect a credible production behavior: before adding one, answe
 | Mechanism | Checks |
 | --- | --- |
 | oxfmt (Ultracite preset) | Formatting of code and JSON ([oxfmt.config.ts](../../oxfmt.config.ts)) |
-| oxlint (Ultracite) | Ultracite's core, Vitest, React, TanStack, NestJS and anti-slop presets plus the shadcn, TanStack Router and `@stylistic` plugins ([oxlint.config.ts](../../oxlint.config.ts)). Repository rules: `no-console` and `node/no-process-env` everywhere except the overrides listed in the config, `no-restricted-imports` for `@roadvant/api-client` internals in apps, `type` over `interface`, function declarations, blank-line padding. Generated files and `apps/web/src/components/**` are not linted |
+| oxlint (Ultracite) | Ultracite's core, Vitest, React, TanStack and anti-slop presets plus the shadcn, TanStack Router and `@stylistic` plugins ([oxlint.config.ts](../../oxlint.config.ts)). Repository rules: `no-console` and `node/no-process-env` everywhere except the overrides listed in the config, [import boundaries](../../tooling/oxlint/import-boundaries.ts) for generated SDK internals and API repositories, `type` over `interface`, function declarations, blank-line padding. Generated files and `apps/web/src/components/**` are not linted |
 | tsgo / tsc | Strict type checking through `pnpm check-types` in every package with that script: `tsgo` for the API, web, `api-client` and `email`, `tsc` for mobile. `@roadvant/shared` is checked through its consumers |
 | lefthook | `pre-commit`: `ultracite fix` on staged files, re-staged. `commit-msg`: commitlint |
 | commitlint | Commit message and pull request title format ([Git](#git)) |

@@ -1,64 +1,15 @@
 import { defineConfig } from "oxlint";
 import antiSlop from "ultracite/oxlint/anti-slop";
 import core from "ultracite/oxlint/core";
-import nestjs from "ultracite/oxlint/nestjs";
 import react from "ultracite/oxlint/react";
 import shadcn from "ultracite/oxlint/shadcn";
 import tanstack from "ultracite/oxlint/tanstack";
 import vitest from "ultracite/oxlint/vitest";
 
-/** Apps consume the generated SDK only through the package entry point. */
-const apiClientInternals = {
-  group: ["@roadvant/api-client/**", "**/api-client/src/**"],
-  message: "Import from `@roadvant/api-client`; generated files are internal.",
-};
-
-/**
- * Repositories registered in `DeliveryCoreModule` or shared on purpose
- * (`ActivityWriterModule`); every sub-module may inject them.
- */
-const SHARED_API_REPOSITORIES = [
-  "**/delivery/deliveries.repository",
-  "**/delivery/deliveries-read.repository",
-  "**/delivery/delivery-locks.repository",
-  "**/driver-requests/driver-requests.repository",
-  "**/activity/activity-writer.repository",
-  // The teams audit trail, written by every teams workflow (customer teams).
-  "**/activity/team-activity.repository",
-];
-
-/**
- * A repository stays private to its folder: another deliveries sub-folder or
- * another feature goes through that folder's module and service.
- * `allowed` lists the documented exceptions of one file.
- */
-function apiRepositoryBoundary(allowed: string[] = []) {
-  return [
-    "error",
-    {
-      patterns: [
-        apiClientInternals,
-        {
-          allowTypeImports: true,
-          group: [
-            "../*/**/*.repository",
-            "../../*/**/*.repository",
-            "../../../*/**/*.repository",
-            "@/**/*.repository",
-            ...[...SHARED_API_REPOSITORIES, ...allowed].map(
-              (pattern) => `!${pattern}`
-            ),
-          ],
-          message:
-            "Repositories are private to their folder; inject the owning module's service (api plan, C5).",
-        },
-      ],
-    },
-  ] as const;
-}
+import { importBoundaryOverrides } from "./tooling/oxlint/import-boundaries.ts";
 
 export default defineConfig({
-  extends: [core, vitest, react, tanstack, nestjs, antiSlop],
+  extends: [core, vitest, react, tanstack, antiSlop],
   ignorePatterns: [
     "apps/web/src/components/**/*",
     "apps/web/src/routeTree.gen.ts",
@@ -114,10 +65,6 @@ export default defineConfig({
         "unicorn/no-array-sort": "off",
         "unicorn/prefer-module": "off",
       },
-    },
-    {
-      files: ["apps/api/src/core/database/schemas/**/*.{ts,tsx}"],
-      rules: { "sort-keys": "off" },
     },
     {
       files: ["apps/api/**/*.{ts,tsx}"],
@@ -183,147 +130,16 @@ export default defineConfig({
         "no-console": "off",
       },
     },
+    ...importBoundaryOverrides,
     {
-      files: ["apps/**/*.{ts,tsx}"],
-      rules: {
-        "no-restricted-imports": ["error", { patterns: [apiClientInternals] }],
-      },
-    },
-    {
-      files: ["apps/api/src/**/*.ts"],
-      rules: { "no-restricted-imports": apiRepositoryBoundary() },
-    },
-    // Documented exceptions to the repository boundary. Each reads or writes
-    // through another folder's repository for a reason given here.
-    {
-      // `findAssignment`, the driver-assignment read the delivery lock
-      // boundary is built on; a copy would fork lock-sensitive SQL.
-      files: [
-        "apps/api/src/deliveries/check-ins/driver-check-ins.service.ts",
-        "apps/api/src/deliveries/driver-progress/driver-equipment.service.ts",
-      ],
-      rules: {
-        "no-restricted-imports": apiRepositoryBoundary([
-          "**/tracking/tracking-sessions.repository",
-        ]),
-      },
-    },
-    {
-      // As above, plus recording the cancellation email in the driver's
-      // cancellation transaction.
-      files: [
-        "apps/api/src/deliveries/driver-progress/driver-progress.service.ts",
-      ],
-      rules: {
-        "no-restricted-imports": apiRepositoryBoundary([
-          "**/tracking/tracking-sessions.repository",
-          "**/email/driver-cancellation-email.repository",
-        ]),
-      },
-    },
-    {
-      // The latest check-in shown on the delivery detail.
-      files: ["apps/api/src/deliveries/delivery/delivery-queries.service.ts"],
-      rules: {
-        "no-restricted-imports": apiRepositoryBoundary([
-          "**/check-ins/delivery-check-ins.repository",
-        ]),
-      },
-    },
-    {
-      // Sending a request records its email dispatch and reads the stop plan
-      // in the same transaction.
-      files: [
-        "apps/api/src/deliveries/driver-requests/broker-driver-requests.service.ts",
-      ],
-      rules: {
-        "no-restricted-imports": apiRepositoryBoundary([
-          "**/email/request-email.repository",
-          "**/stops/stop-plans.repository",
-        ]),
-      },
-    },
-    {
-      // Registered outside its folder: only remaining distance reads the
-      // route corridor.
-      files: [
-        "apps/api/src/deliveries/routing/distance.module.ts",
-        "apps/api/src/deliveries/routing/remaining-distance.service.ts",
-      ],
-      rules: {
-        "no-restricted-imports": apiRepositoryBoundary([
-          "**/geofencing/route-corridor.repository",
-        ]),
-      },
-    },
-    {
-      // Registered outside its folder; see StopsModule.
-      files: ["apps/api/src/deliveries/stops/stops.module.ts"],
-      rules: {
-        "no-restricted-imports": apiRepositoryBoundary([
-          "**/geofencing/stop-warnings.repository",
-        ]),
-      },
-    },
-    {
-      // Sub-folders of one sub-domain.
-      files: [
-        "apps/api/src/deliveries/accessorials/detention/detention.service.ts",
-      ],
-      rules: {
-        "no-restricted-imports": apiRepositoryBoundary([
-          "**/settings/accessorial-settings.repository",
-        ]),
-      },
-    },
-    {
-      files: [
-        "apps/api/src/deliveries/tracking/retention/tracking-retention.service.ts",
-      ],
-      rules: {
-        "no-restricted-imports": apiRepositoryBoundary([
-          "**/trip-summary/trip-summary.repository",
-        ]),
-      },
-    },
-    {
-      // The driver's history applies the same retention cutoff as the
-      // broker's (`effectiveCutoff`, a pure function).
-      files: ["apps/api/src/driver/reads/driver-reads.repository.ts"],
-      rules: {
-        "no-restricted-imports": apiRepositoryBoundary([
-          "**/tracking/tracking-history.repository",
-        ]),
-      },
-    },
-    {
-      // Erasure deletes the organization's exports.
-      files: [
-        "apps/api/src/organizations/deletion/organization-deletion.module.ts",
-      ],
-      rules: {
-        "no-restricted-imports": apiRepositoryBoundary([
-          "**/export/organization-export.repository",
-        ]),
-      },
-    },
-    {
-      // Unit tests mock repositories wherever they live.
-      files: ["apps/api/src/**/*.test.ts"],
-      rules: {
-        "no-restricted-imports": ["error", { patterns: [apiClientInternals] }],
-      },
-    },
-    {
-      // TanStack Router: property order in createFileRoute/createRoute affects TS inference;
-      // eslint(sort-keys) would alphabetize and break ctx.deps / search types.
+      // The TanStack preset disables alphabetical sorting for inference-sensitive
+      // options. The router plugin enforces the required property order in routes.
       files: ["apps/web/src/routes/**/*.{ts,tsx}"],
       rules: {
         // @tanstack/eslint-plugin-router — align with `flat/recommended` (web file routes).
         // @see https://tanstack.com/router/latest/docs/eslint/eslint-plugin-router
         "@tanstack/router/create-route-property-order": "error",
         "@tanstack/router/route-param-names": "error",
-        "sort-keys": "off",
       },
     },
   ],
@@ -349,7 +165,6 @@ export default defineConfig({
     "react/todo": "off", // Disabled: inactive react compiler limitation
     "react/unsupported-syntax": "off", // Disabled: inactive react compiler limitation
     "typescript/consistent-type-definitions": ["error", "type"],
-    "unicorn/import-style": ["error"],
     "max-classes-per-file": ["off"],
     // Product code reads configuration through a validated env module and
     // logs through the Nest Logger (API) or `lib/logger.ts` (mobile).
